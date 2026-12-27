@@ -1,0 +1,3474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NyxCode - C:\NyxCode\index.html | Panel Pterodactyl NyxCode</title>
+  <meta name="description" content="Layanan panel private untuk kebutuhan bot, server, dan project anda. Dilengkapi sistem proteksi, performa stabil tanpa delay, dan garansi penuh 30 hari.">
+  <style>
+    :root {
+      --teal: #008080;
+      --teal-dark: #006666;
+      --win-face: #c0c0c0;
+      --win-light: #dfdfdf;
+      --win-hi: #ffffff;
+      --win-shadow: #808080;
+      --win-dark: #000000;
+      --navy: #000080;
+      --navy-end: #1084d0;
+      --term-bg: #080c14;
+      --term-row: #0d1320;
+      --term-row-hover: #131c2e;
+      --term-border: #1e2a3f;
+      --cyan: #22d3ee;
+      --cyan-bright: #38e2fb;
+      --lime: #4ade80;
+      --yellow: #facc15;
+      --red: #f87171;
+      --text-win: #000000;
+      --text-win-muted: #404040;
+      --text-term: #e5edf5;
+      --text-term-muted: #8ea0b5;
+      --link-win: #0000cc;
+      --font-ui: Tahoma, "MS Sans Serif", Arial, Helvetica, sans-serif;
+      --font-mono: "Courier New", Consolas, "Liberation Mono", Menlo, monospace;
+      --taskbar-h: 36px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      color: var(--text-win);
+      background-color: var(--teal);
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0),
+        linear-gradient(180deg, #008282 0%, #007474 100%);
+      background-size: 4px 4px, 100% 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding: 10px 10px calc(var(--taskbar-h) + 18px);
+    }
+
+    @media (min-width: 900px) {
+      body {
+        padding: 16px 18px calc(var(--taskbar-h) + 20px);
+      }
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: var(--link-win);
+      text-decoration: underline;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Classic Win98 3D Borders */
+    .bevel-out {
+      background: var(--win-face);
+      border-top: 2px solid var(--win-hi);
+      border-left: 2px solid var(--win-hi);
+      border-right: 2px solid var(--win-dark);
+      border-bottom: 2px solid var(--win-dark);
+      box-shadow: inset -1px -1px 0 var(--win-shadow), inset 1px 1px 0 var(--win-light);
+    }
+
+    .bevel-in {
+      border-top: 2px solid var(--win-shadow);
+      border-left: 2px solid var(--win-shadow);
+      border-right: 2px solid var(--win-hi);
+      border-bottom: 2px solid var(--win-hi);
+      box-shadow: inset 1px 1px 0 var(--win-dark), inset -1px -1px 0 var(--win-light);
+    }
+
+    /* Desktop Shell */
+    .desktop-shell {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+
+    .desktop-icons {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      width: 78px;
+      flex-shrink: 0;
+      padding-top: 4px;
+    }
+
+    @media (min-width: 1024px) {
+      .desktop-icons {
+        display: flex;
+      }
+    }
+
+    .d-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: transparent;
+      border: 1px dotted transparent;
+      padding: 4px 2px;
+      color: #ffffff;
+      cursor: pointer;
+      text-align: center;
+      text-shadow: 1px 1px 0 #000000;
+      font-size: 11px;
+      text-decoration: none;
+    }
+
+    .d-icon:hover,
+    .d-icon:focus-visible {
+      border-color: #ffffff;
+      background: rgba(0, 0, 128, 0.35);
+      outline: none;
+    }
+
+    .d-icon-pic {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Main Browser Window */
+    .win-frame {
+      flex: 1;
+      min-width: 0;
+      padding: 2px;
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .title-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(90deg, var(--navy), var(--navy-end));
+      color: #ffffff;
+      padding: 4px 6px;
+      font-weight: 700;
+      font-size: 12px;
+      user-select: none;
+    }
+
+    .title-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .title-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .win-controls {
+      display: flex;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .win-ctrl {
+      width: 20px;
+      height: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      color: #000000;
+      background: var(--win-face);
+      border-top: 1px solid var(--win-hi);
+      border-left: 1px solid var(--win-hi);
+      border-right: 1px solid var(--win-dark);
+      border-bottom: 1px solid var(--win-dark);
+      cursor: pointer;
+    }
+
+    .win-ctrl:active {
+      border-top: 1px solid var(--win-dark);
+      border-left: 1px solid var(--win-dark);
+      border-right: 1px solid var(--win-hi);
+      border-bottom: 1px solid var(--win-hi);
+    }
+
+    /* Menu Bar */
+    .menu-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      padding: 3px 6px;
+      border-bottom: 1px solid var(--win-shadow);
+      background: var(--win-face);
+      font-size: 12px;
+    }
+
+    .menu-item {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 2px 6px;
+      cursor: pointer;
+      color: #000;
+      text-decoration: none;
+    }
+
+    .menu-item:hover {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .menu-item u {
+      text-decoration: underline;
+    }
+
+    /* IE Toolbar */
+    .ie-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px 6px;
+      border-top: 1px solid var(--win-hi);
+      border-bottom: 1px solid var(--win-shadow);
+      background: var(--win-face);
+    }
+
+    .tool-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      min-height: 28px;
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 12px;
+      color: #000;
+      text-decoration: none;
+    }
+
+    .tool-btn:hover {
+      border-top: 1px solid var(--win-hi);
+      border-left: 1px solid var(--win-hi);
+      border-right: 1px solid var(--win-shadow);
+      border-bottom: 1px solid var(--win-shadow);
+    }
+
+    .online-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      background: #1a2430;
+      color: var(--lime);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .dot-lime {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      display: inline-block;
+    }
+
+    .dot-red {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+      display: inline-block;
+    }
+
+    /* Beveled Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 30px;
+      padding: 4px 12px;
+      background: var(--win-face);
+      color: #000000;
+      border-top: 2px solid var(--win-hi);
+      border-left: 2px solid var(--win-hi);
+      border-right: 2px solid var(--win-dark);
+      border-bottom: 2px solid var(--win-dark);
+      box-shadow: inset -1px -1px 0 var(--win-shadow);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: #d0d0d0;
+    }
+
+    .btn:active {
+      border-top: 2px solid var(--win-dark);
+      border-left: 2px solid var(--win-dark);
+      border-right: 2px solid var(--win-hi);
+      border-bottom: 2px solid var(--win-hi);
+      box-shadow: inset 1px 1px 0 var(--win-shadow);
+      transform: translate(1px, 1px);
+    }
+
+    .btn:focus-visible {
+      outline: 1px dotted #000000;
+      outline-offset: -4px;
+    }
+
+    .btn:disabled {
+      color: var(--win-shadow);
+      text-shadow: 1px 1px 0 var(--win-hi);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-navy:hover {
+      background: #0e249e;
+    }
+
+    .btn-cyan {
+      background: #0891b2;
+      color: #ffffff;
+    }
+
+    .btn-cyan:hover {
+      background: #06b6d4;
+    }
+
+    .btn-danger {
+      background: #991b1b;
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    .btn-sm {
+      min-height: 26px;
+      padding: 2px 8px;
+      font-size: 11px;
+    }
+
+    /* Brand Banner Strip */
+    .brand-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      background: #d4d0c8;
+      border-top: 1px solid var(--win-hi);
+      border-bottom: 2px solid var(--win-shadow);
+    }
+
+    @media (min-width: 820px) {
+      .brand-strip {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo-box {
+      width: 50px;
+      height: 46px;
+      flex-shrink: 0;
+      background: #0a101d;
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-mono);
+      font-size: clamp(1.35rem, 4vw, 2.05rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: #ffffff;
+      text-shadow:
+        2px 2px 0 #000000,
+        -1px -1px 0 #000000,
+        1px -1px 0 #000000,
+        -1px 1px 0 #000000;
+    }
+
+    .brand-wordmark span {
+      color: var(--cyan);
+    }
+
+    .brand-tagline {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #1f2937;
+      margin-top: 4px;
+    }
+
+    .brand-tagline .cursor-block {
+      display: inline-block;
+      width: 7px;
+      height: 11px;
+      background: var(--lime);
+      vertical-align: middle;
+      margin-left: 3px;
+    }
+
+    .top-nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .welcome-box {
+      padding: 6px 10px;
+      font-size: 11px;
+      min-width: 150px;
+      background: #d4d0c8;
+      text-align: left;
+    }
+
+    .welcome-box strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .welcome-links {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--link-win);
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 11px;
+    }
+
+    /* 3-Column Classic Portal Body */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 8px;
+      background: var(--win-face);
+    }
+
+    @media (min-width: 760px) {
+      .portal-grid {
+        grid-template-columns: 190px minmax(0, 1fr);
+      }
+      .sidebar-right {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+    }
+
+    @media (min-width: 1080px) {
+      .portal-grid {
+        grid-template-columns: 185px minmax(0, 1fr) 210px;
+      }
+      .sidebar-right {
+        grid-column: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+
+    .sidebar-left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .side-box {
+      background: #d4d0c8;
+      padding: 2px;
+    }
+
+    .box-head {
+      background: var(--navy);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 4px 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      padding: 4px;
+      gap: 2px;
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      padding: 5px 6px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: 1px dotted #9a9a9a;
+      color: #000000;
+      font-size: 12px;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .nav-row:last-child {
+      border-bottom: none;
+    }
+
+    .nav-row:hover {
+      background: #c8d6e8;
+    }
+
+    .nav-row[data-state="active"] {
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .sys-body {
+      padding: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .sys-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .sys-val {
+      font-weight: 700;
+    }
+
+    .mini-terminal {
+      margin-top: 4px;
+      background: #060a11;
+      color: var(--lime);
+      padding: 8px 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      min-height: 46px;
+    }
+
+    /* Center Dark Listings Panel */
+    .listings-box {
+      background: var(--win-face);
+      padding: 2px;
+      min-width: 0;
+    }
+
+    .listings-head {
+      background: #000080;
+      color: #ffffff;
+      padding: 4px 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .listings-head-title {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .view-switches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #cbd5e1;
+    }
+
+    .view-toggle {
+      background: none;
+      border: none;
+      color: #93c5fd;
+      text-decoration: underline;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 0 2px;
+    }
+
+    .view-toggle[data-state="active"] {
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .listings-surface {
+      background: var(--term-bg);
+      color: var(--text-term);
+      padding: 8px;
+      min-height: 360px;
+    }
+
+    .hero-banner-mini {
+      background: #0b1424;
+      border: 1px solid #1e3a5f;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hero-banner-mini p {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .hero-banner-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+
+    .meta-tag {
+      padding: 2px 6px;
+      border: 1px solid #0e7490;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.08);
+    }
+
+    .listing-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .listing-wrap[data-view="grid"] {
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 560px) {
+      .listing-wrap[data-view="grid"] {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .listing-row {
+      background: var(--term-row);
+      border: 1px solid var(--term-border);
+      padding: 10px;
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+    }
+
+    .listing-row:hover {
+      background: var(--term-row-hover);
+      border-color: #2b456b;
+    }
+
+    .listing-wrap[data-view="grid"] .listing-row {
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 600px) {
+      .listing-wrap[data-view="list"] .listing-row {
+        grid-template-columns: 54px minmax(0, 1fr) 138px;
+        align-items: center;
+      }
+    }
+
+    .pixel-icon {
+      width: 52px;
+      height: 52px;
+      background: #06090f;
+      border: 1px solid #334155;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .listing-info {
+      min-width: 0;
+    }
+
+    .listing-title-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .listing-title {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .badge-retro {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border: 1px solid;
+      text-transform: uppercase;
+    }
+
+    .badge-new {
+      color: var(--cyan);
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.12);
+    }
+
+    .badge-hot {
+      color: var(--lime);
+      border-color: var(--lime);
+      background: rgba(74, 222, 128, 0.12);
+    }
+
+    .badge-app {
+      color: var(--yellow);
+      border-color: var(--yellow);
+      background: rgba(250, 204, 21, 0.12);
+    }
+
+    .listing-desc {
+      font-size: 11.5px;
+      color: var(--text-term-muted);
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .listing-tags {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    .variant-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .var-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 3px 7px;
+      background: #0a101b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      cursor: pointer;
+    }
+
+    .var-pill[data-state="active"] {
+      background: #0e7490;
+      border-color: var(--cyan);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .var-pill:disabled {
+      opacity: 0.4;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    .listing-cta {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #243248;
+    }
+
+    @media (min-width: 600px) {
+      .listing-wrap[data-view="list"] .listing-cta {
+        grid-column: auto;
+        flex-direction: column;
+        align-items: flex-end;
+        padding-top: 0;
+        border-top: none;
+      }
+    }
+
+    .price-retro {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--cyan-bright);
+    }
+
+    .status-retro {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--lime);
+    }
+
+    .status-retro.out {
+      color: var(--red);
+    }
+
+    .listings-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #1f2b3f;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .empty-term {
+      border: 1px dashed #334155;
+      padding: 28px 12px;
+      text-align: center;
+      color: #94a3b8;
+      font-family: var(--font-mono);
+    }
+
+    /* Right Sidebar */
+    .search-body {
+      padding: 6px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .win-input, .win-textarea, .win-select {
+      width: 100%;
+      padding: 5px 7px;
+      background: #ffffff;
+      color: #000000;
+      border-top: 2px solid var(--win-shadow);
+      border-left: 2px solid var(--win-shadow);
+      border-right: 2px solid var(--win-hi);
+      border-bottom: 2px solid var(--win-hi);
+      font-size: 12px;
+      outline: none;
+    }
+
+    .win-textarea {
+      min-height: 68px;
+      resize: vertical;
+    }
+
+    .contact-body, .news-body {
+      padding: 7px;
+      display: grid;
+      gap: 6px;
+      font-size: 11.5px;
+    }
+
+    .news-item {
+      border-bottom: 1px dotted #9a9a9a;
+      padding-bottom: 5px;
+      line-height: 1.35;
+    }
+
+    .news-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .news-date {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: #000080;
+    }
+
+    /* Window Status Bar */
+    .status-bar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4px;
+      padding: 3px 4px;
+      background: var(--win-face);
+      border-top: 1px solid var(--win-shadow);
+      font-size: 11px;
+    }
+
+    .status-cell {
+      padding: 2px 8px;
+      background: var(--win-face);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Taskbar */
+    .taskbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--taskbar-h);
+      z-index: 50;
+      background: var(--win-face);
+      border-top: 2px solid var(--win-hi);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 3px 4px;
+    }
+
+    .taskbar-left {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .start-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 28px;
+      padding: 0 10px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .task-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 28px;
+      padding: 0 10px;
+      max-width: 210px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: #dfdfdf;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .tray-clock {
+      height: 28px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      flex-shrink: 0;
+    }
+
+    /* Start Menu Popup */
+    .start-menu {
+      position: fixed;
+      left: 4px;
+      bottom: calc(var(--taskbar-h) + 2px);
+      z-index: 70;
+      width: 230px;
+      display: none;
+      padding: 2px;
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    .start-menu[data-open="true"] {
+      display: flex;
+    }
+
+    .start-stripe {
+      width: 26px;
+      background: linear-gradient(180deg, #000080, #1084d0);
+      color: #ffffff;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      padding: 8px 3px;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+    }
+
+    .start-items {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 2px;
+      background: var(--win-face);
+    }
+
+    .start-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 7px 10px;
+      background: transparent;
+      border: none;
+      text-align: left;
+      text-decoration: none;
+      color: #000000;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .start-item:hover {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .start-sep {
+      height: 1px;
+      margin: 3px 4px;
+      background: var(--win-shadow);
+      border-bottom: 1px solid var(--win-hi);
+    }
+
+    /* Win98 Dialog Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      background: rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-backdrop[data-open="true"] {
+      display: flex;
+    }
+
+    .dialog-win {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 2px;
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55);
+    }
+
+    .dialog-win.wide {
+      max-width: 920px;
+    }
+
+    .dialog-body {
+      padding: 12px;
+      overflow-y: auto;
+      background: var(--win-face);
+    }
+
+    .summary-box {
+      background: #e9e7e1;
+      padding: 10px;
+      display: grid;
+      gap: 5px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .summary-row .k { color: var(--text-win-muted); }
+    .summary-row .v { font-family: var(--font-mono); font-weight: 700; text-align: right; }
+
+    .summary-total {
+      padding-top: 6px;
+      border-top: 1px solid var(--win-shadow);
+      font-size: 13px;
+    }
+
+    .summary-total .v {
+      color: var(--navy);
+      font-size: 15px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 540px) {
+      .form-row-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--win-shadow);
+    }
+
+    /* QRIS Box */
+    .qris-panel {
+      background: #080c14;
+      color: #ffffff;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .qris-frame {
+      width: 220px;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      padding: 10px;
+      display: grid;
+      place-items: center;
+    }
+
+    .qris-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .qris-status {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border: 1px solid var(--yellow);
+      color: var(--yellow);
+      background: rgba(250, 204, 21, 0.12);
+    }
+
+    .qris-status.paid {
+      border-color: var(--lime);
+      color: var(--lime);
+      background: rgba(74, 222, 128, 0.12);
+    }
+
+    .qris-status.error {
+      border-color: var(--red);
+      color: var(--red);
+      background: rgba(248, 113, 113, 0.12);
+    }
+
+    .trx-copy-box {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    /* Admin Dashboard */
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin-bottom: 10px;
+      border-bottom: 2px solid var(--win-shadow);
+      padding-bottom: 6px;
+    }
+
+    .admin-tab {
+      min-height: 28px;
+      padding: 3px 10px;
+      background: #b8b8b8;
+      border-top: 2px solid var(--win-hi);
+      border-left: 2px solid var(--win-hi);
+      border-right: 2px solid var(--win-dark);
+      border-bottom: 1px solid var(--win-shadow);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .admin-tab[data-state="active"] {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .kpi-card {
+      background: #080c14;
+      color: #ffffff;
+      padding: 10px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+      font-family: var(--font-mono);
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--cyan-bright);
+    }
+
+    .kpi-val.green { color: var(--lime); }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 12px;
+    }
+
+    th, td {
+      padding: 7px 9px;
+      border: 1px solid #b5b5b5;
+      text-align: left;
+    }
+
+    th {
+      background: var(--navy);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    tr:nth-child(even) td {
+      background: #f3f3f3;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .status-pill.paid { background: #dcfce7; color: #166534; }
+    .status-pill.pending { background: #fef9c3; color: #854d0e; }
+    .status-pill.cancel { background: #fee2e2; color: #991b1b; }
+
+    .ptero-card {
+      background: #080c14;
+      color: #e5edf5;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .ptero-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .ptero-badge {
+      font-size: 10px;
+      padding: 1px 6px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      background: #16a34a;
+      color: #ffffff;
+    }
+    .ptero-badge.off {
+      background: #64748b;
+    }
+    .ptero-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #94a3b8;
+      line-height: 1.45;
+      word-break: break-all;
+      margin-bottom: 8px;
+    }
+    .ptero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .creds-box {
+      background: #080c14;
+      color: #e5edf5;
+      padding: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      margin-bottom: 8px;
+      word-break: break-all;
+    }
+
+    .variant-editor-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 0.7fr auto;
+      gap: 6px;
+      align-items: center;
+    }
+
+    @media (max-width: 520px) {
+      .variant-editor-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .variant-editor-row .var-name {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      right: 10px;
+      bottom: calc(var(--taskbar-h) + 10px);
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 320px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #ffffe1;
+      color: #000000;
+      border: 1px solid #000000;
+      padding: 8px 12px;
+      font-size: 12px;
+      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .toast.error {
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+
+    .toast.success {
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .hide { display: none !important; }
+    .mono { font-family: var(--font-mono); }
+    .muted { color: var(--text-win-muted); }
+    .small { font-size: 11px; }
+  </style>
+</head>
+<body>
+  <div class="desktop-shell">
+    <!-- Left Desktop Shortcut Icons (Desktop) -->
+    <aside class="desktop-icons" aria-label="Shortcut Desktop">
+      <button type="button" class="d-icon" id="deskHome">
+        <span class="d-icon-pic" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect x="4" y="4" width="24" height="17" fill="#c0c0c0" stroke="#000" stroke-width="2"/>
+            <rect x="7" y="7" width="18" height="11" fill="#000080"/>
+            <rect x="11" y="21" width="10" height="3" fill="#808080" stroke="#000"/>
+            <rect x="6" y="24" width="20" height="4" fill="#c0c0c0" stroke="#000"/>
+          </svg>
+        </span>
+        <span>My Computer</span>
+      </button>
+
+      <button type="button" class="d-icon" id="deskCatalog">
+        <span class="d-icon-pic" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="11" fill="#1d4ed8" stroke="#000" stroke-width="2"/>
+            <path d="M9 19c4-5 10-8 14-8" stroke="#facc15" stroke-width="3"/>
+          </svg>
+        </span>
+        <span>NyxCode.url</span>
+      </button>
+
+      <button type="button" class="d-icon" id="deskReadme">
+        <span class="d-icon-pic" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect x="7" y="4" width="18" height="24" fill="#fff" stroke="#000" stroke-width="2"/>
+            <line x1="10" y1="10" x2="22" y2="10" stroke="#000080" stroke-width="2"/>
+            <line x1="10" y1="15" x2="22" y2="15" stroke="#808080" stroke-width="2"/>
+            <line x1="10" y1="20" x2="18" y2="20" stroke="#808080" stroke-width="2"/>
+          </svg>
+        </span>
+        <span>README.TXT</span>
+      </button>
+
+      <a class="d-icon" href="https://wa.me/6283130815734" target="_blank" rel="noopener noreferrer">
+        <span class="d-icon-pic" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect x="4" y="6" width="24" height="20" fill="#080c14" stroke="#000" stroke-width="2"/>
+            <text x="8" y="20" fill="#4ade80" font-family="monospace" font-size="11" font-weight="bold">WA</text>
+          </svg>
+        </span>
+        <span>Kontak.url</span>
+      </a>
+    </aside>
+
+    <!-- Main Browser Window -->
+    <main class="win-frame bevel-out" id="mainWindow">
+      <div class="title-bar">
+        <div class="title-left">
+          <span class="mono" style="background:#080c14;color:#22d3ee;padding:1px 4px;font-size:10px;border:1px solid #fff;">&lt;/&gt;</span>
+          <span class="title-text">NyxCode - C:\NyxCode\index.html</span>
+        </div>
+        <div class="win-controls" aria-hidden="true">
+          <span class="win-ctrl">_</span>
+          <span class="win-ctrl">□</span>
+          <span class="win-ctrl">✕</span>
+        </div>
+      </div>
+
+      <!-- Classic Menu Bar -->
+      <div class="menu-bar" role="menubar">
+        <button type="button" class="menu-item" data-menu="home"><u>F</u>ile</button>
+        <button type="button" class="menu-item" data-menu="catalog"><u>E</u>dit</button>
+        <button type="button" class="menu-item" data-menu="toggleview"><u>V</u>iew</button>
+        <a class="menu-item" href="https://whatsapp.com/channel/0029VbDnvgaK5cDHZwCXeO1f" target="_blank" rel="noopener noreferrer">F<u>a</u>vorites</a>
+        <button type="button" class="menu-item" data-menu="readme"><u>T</u>ools</button>
+        <a class="menu-item" href="https://wa.me/6283130815734" target="_blank" rel="noopener noreferrer"><u>H</u>elp</a>
+      </div>
+
+      <!-- IE Toolbar -->
+      <div class="ie-toolbar">
+        <div class="tool-group">
+          <button type="button" class="tool-btn" id="tbHome">🏠 Home</button>
+          <button type="button" class="tool-btn" id="tbRefresh">🔄 Refresh</button>
+          <button type="button" class="tool-btn" id="tbSearch">🔍 Search</button>
+          <a class="tool-btn" href="https://wa.me/6283130815734" target="_blank" rel="noopener noreferrer">💬 WA CS</a>
+          <a class="tool-btn" href="https://t.me/Luts_V" target="_blank" rel="noopener noreferrer">✈ Telegram</a>
+        </div>
+        <span class="online-pill bevel-in"><span class="dot-lime"></span>ONLINE</span>
+      </div>
+
+      <!-- Brand Banner -->
+      <div class="brand-strip">
+        <div class="brand-logo-wrap" id="brandLogoTrigger" style="user-select:none;">
+          <div class="brand-logo-box bevel-in">&lt;/&gt;</div>
+          <div>
+            <div class="brand-wordmark">Nyx<span>Code</span></div>
+            <div class="brand-tagline">// panel private, script &amp; aplikasi<span class="cursor-block"></span></div>
+          </div>
+        </div>
+
+        <nav class="top-nav-tabs" aria-label="Navigasi utama">
+          <button type="button" class="btn btn-sm" data-cat-jump="ALL">Home</button>
+          <button type="button" class="btn btn-sm" data-cat-jump="Panel">Panel</button>
+          <button type="button" class="btn btn-sm" data-cat-jump="SC">SC</button>
+          <button type="button" class="btn btn-sm" data-cat-jump="Aplikasi">Aplikasi</button>
+          <a href="https://wa.me/6283130815734" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-navy">Order WA</a>
+        </nav>
+
+        <div class="welcome-box bevel-in">
+          <strong>Welcome, <span id="welcomeUser">Guest</span>!</strong>
+          <div class="welcome-links">
+            <a href="https://wa.me/6283130815734" target="_blank" rel="noopener noreferrer">wa admin</a>
+            <span>|</span>
+            <a href="https://whatsapp.com/channel/0029VbDnvgaK5cDHZwCXeO1f" target="_blank" rel="noopener noreferrer">channel wa</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Column Retro Portal -->
+      <div class="portal-grid">
+        <!-- Left Sidebar -->
+        <aside class="sidebar-left">
+          <div class="side-box bevel-out">
+            <div class="box-head"><span>:: NAVIGATION</span></div>
+            <div class="nav-list" id="categoryTabs">
+              <button type="button" class="nav-row" data-cat="ALL" data-state="active">📁 &gt;&gt; Semua Produk</button>
+              <button type="button" class="nav-row" data-cat="Panel">🖥️ &gt;&gt; Panel Private</button>
+              <button type="button" class="nav-row" data-cat="SC">📜 &gt;&gt; SC (Script)</button>
+              <button type="button" class="nav-row" data-cat="Aplikasi">📦 &gt;&gt; Aplikasi</button>
+              <a class="nav-row" href="https://wa.me/6283130815734" target="_blank" rel="noopener noreferrer">💬 &gt;&gt; WhatsApp CS</a>
+              <a class="nav-row" href="https://t.me/Luts_V" target="_blank" rel="noopener noreferrer">✈ &gt;&gt; Telegram @Luts_V</a>
+              <a class="nav-row" href="https://whatsapp.com/channel/0029VbDnvgaK5cDHZwCXeO1f" target="_blank" rel="noopener noreferrer">📢 &gt;&gt; Channel WA</a>
+            </div>
+          </div>
+
+          <div class="side-box bevel-out">
+            <div class="box-head"><span>:: SYSTEM</span></div>
+            <div class="sys-body">
+              <div class="sys-row"><span>STATUS:</span><span class="sys-val" style="color:#15803d;">ONLINE</span></div>
+              <div class="sys-row"><span>PRODUK:</span><span class="sys-val" id="statActiveProducts">0</span></div>
+              <div class="sys-row"><span>GARANSI:</span><span class="sys-val">30 Hari</span></div>
+              <div class="sys-row"><span>PAYMENT:</span><span class="sys-val">QRIS</span></div>
+              <div class="mini-terminal bevel-in">
+                C:\&gt; run nyxcode.exe<br>
+                &gt; QRIS Gateway READY_
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-cyan" id="btnQuickOrderWa">★ Order via WA</button>
+        </aside>
+
+        <!-- Center Listings Panel -->
+        <section class="listings-box bevel-out" id="katalog" aria-label="Daftar produk">
+          <div class="listings-head">
+            <span class="listings-head-title">:: LATEST LISTINGS</span>
+            <div class="view-switches">
+              <span>[ view:</span>
+              <button type="button" class="view-toggle" data-view-btn="list" data-state="active">list</button>
+              <span>|</span>
+              <button type="button" class="view-toggle" data-view-btn="grid">grid</button>
+              <span>]</span>
+            </div>
+          </div>
+
+          <div class="listings-surface bevel-in">
+            <div class="hero-banner-mini">
+              <p><strong style="color:#ffffff;">Panel Pterodactyl NyxCode</strong> — Layanan panel private untuk kebutuhan bot, server, dan project anda. Dilengkapi sistem proteksi, performa stabil tanpa delay, dan garansi penuh 30 hari.</p>
+              <div class="hero-banner-meta">
+                <span class="meta-tag">[ QRIS Otomatis ]</span>
+                <span class="meta-tag">[ Garansi 30 Hari ]</span>
+                <span class="meta-tag">[ Auto Bukti -&gt; WA ]</span>
+              </div>
+            </div>
+
+            <div class="listing-wrap" id="productGrid" data-view="list"></div>
+
+            <div class="listings-footer">
+              <span id="listingCountLabel">showing 0 items</span>
+              <span>[ Panel ] [ SC ] [ Aplikasi ]</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Sidebar -->
+        <aside class="sidebar-right">
+          <div class="side-box bevel-out">
+            <div class="box-head"><span>:: SEARCH</span></div>
+            <div class="search-body">
+              <input type="search" id="searchInput" class="win-input" placeholder="cari panel, sc, aplikasi...">
+              <button type="button" class="btn btn-sm" id="btnDoSearch">🔍 Search</button>
+            </div>
+          </div>
+
+          <div class="side-box bevel-out">
+            <div class="box-head"><span>:: KONTAK ADMIN</span></div>
+            <div class="contact-body">
+              <a class="btn btn-sm" href="https://wa.me/6283130815734" target="_blank" rel="noopener noreferrer">WhatsApp CS</a>
+              <a class="btn btn-sm" href="https://t.me/Luts_V" target="_blank" rel="noopener noreferrer">Telegram @Luts_V</a>
+              <a class="btn btn-sm btn-navy" href="https://whatsapp.com/channel/0029VbDnvgaK5cDHZwCXeO1f" target="_blank" rel="noopener noreferrer">Channel WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="side-box bevel-out">
+            <div class="box-head"><span>:: INFO &amp; NEWS</span></div>
+            <div class="news-body">
+              <div class="news-item"><span class="news-date">[26/12]</span> QRIS Hero Payment sudah aktif &amp; siap pakai.</div>
+              <div class="news-item"><span class="news-date">[26/12]</span> Garansi penuh 30 hari untuk panel private.</div>
+              <div class="news-item"><span class="news-date">[26/12]</span> Setelah bayar, klik tombol kirim bukti ke WA.</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Window Status Bar -->
+      <div class="status-bar">
+        <div class="status-cell bevel-in">Done | Panel Pterodactyl NyxCode — QRIS Otomatis</div>
+        <div class="status-cell bevel-in"><span class="dot-lime"></span> ONLINE | 56.6 kbps</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Start Menu Popup -->
+  <div class="start-menu bevel-out" id="startMenu" data-open="false" aria-hidden="true">
+    <div class="start-stripe">NyxCode 98</div>
+    <div class="start-items">
+      <button type="button" class="start-item" data-start-cat="ALL">📁 Semua Produk</button>
+      <button type="button" class="start-item" data-start-cat="Panel">🖥️ Panel Private</button>
+      <button type="button" class="start-item" data-start-cat="SC">📜 Script (SC)</button>
+      <button type="button" class="start-item" data-start-cat="Aplikasi">📦 Aplikasi</button>
+      <div class="start-sep"></div>
+      <a class="start-item" href="https://wa.me/6283130815734" target="_blank" rel="noopener noreferrer">💬 WhatsApp Admin</a>
+      <a class="start-item" href="https://t.me/Luts_V" target="_blank" rel="noopener noreferrer">✈ Telegram @Luts_V</a>
+      <a class="start-item" href="https://whatsapp.com/channel/0029VbDnvgaK5cDHZwCXeO1f" target="_blank" rel="noopener noreferrer">📢 Channel WA</a>
+    </div>
+  </div>
+
+  <!-- Bottom Win98 Taskbar -->
+  <footer class="taskbar">
+    <div class="taskbar-left">
+      <button type="button" class="start-btn bevel-out" id="btnStart">
+        <span style="display:inline-block;width:14px;height:12px;background:linear-gradient(135deg,#ef4444 0 25%,#22c55e 25% 50%,#3b82f6 50% 75%,#facc15 75% 100%);border:1px solid #000;"></span>
+        <span>Start</span>
+      </button>
+      <div class="task-tab bevel-in">NyxCode - index.html</div>
+    </div>
+    <div class="tray-clock bevel-in" id="trayClock">--:--</div>
+  </footer>
+
+  <!-- Checkout & QRIS Modal -->
+  <div class="modal-backdrop" id="checkoutModal" data-open="false" aria-hidden="true">
+    <div class="dialog-win bevel-out" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div class="title-bar">
+        <span class="title-text" id="checkoutTitle">Checkout QRIS - Hero Payment</span>
+        <button type="button" class="win-ctrl" data-close="checkoutModal" aria-label="Tutup">✕</button>
+      </div>
+
+      <div class="dialog-body">
+        <!-- Step 1: Buyer Form -->
+        <div id="checkoutStepForm">
+          <div class="summary-box bevel-in">
+            <div class="summary-row"><span class="k">Produk:</span><span class="v" id="coProdName">-</span></div>
+            <div class="summary-row"><span class="k">Varian:</span><span class="v" id="coVarName">-</span></div>
+            <div class="summary-row"><span class="k">Stok Tersisa:</span><span class="v" id="coVarStock">-</span></div>
+            <div class="summary-row summary-total"><span class="k">Total Bayar:</span><span class="v" id="coTotal">Rp0</span></div>
+          </div>
+
+          <form id="checkoutForm" class="form-grid">
+            <div class="field">
+              <label for="buyerName">Nama / Username Telegram</label>
+              <input type="text" id="buyerName" class="win-input" placeholder="Contoh: Raka / @raka" required>
+            </div>
+            <div class="field">
+              <label for="buyerWa">Nomor WhatsApp Aktif</label>
+              <input type="tel" id="buyerWa" class="win-input" placeholder="Contoh: 6281234567890" required>
+            </div>
+            <div class="field">
+              <label for="buyerNote">Catatan / Email / Domain (opsional)</label>
+              <textarea id="buyerNote" class="win-textarea" placeholder="Contoh: Request nama server botku"></textarea>
+            </div>
+            <div class="modal-actions">
+              <button type="button" class="btn" data-close="checkoutModal">Batal</button>
+              <button type="submit" class="btn btn-navy" id="btnCreatePayment">Buat QRIS Pembayaran</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step 2: QRIS Payment -->
+        <div id="checkoutStepQris" class="hide">
+          <div class="qris-panel bevel-in">
+            <span class="qris-status" id="qrisStatusBadge">● Menunggu Pembayaran</span>
+            <div class="qris-frame" id="qrisFrame">
+              <img id="qrisImage" src="" alt="Kode QRIS Pembayaran" class="hide">
+              <div id="qrisPlaceholder" class="small" style="color:#111;">Menghubungkan ke gateway QRIS...</div>
+            </div>
+            <div class="price-retro" id="qrisAmountDisplay">Rp0</div>
+            <p class="small" style="color:#cbd5e1;">Scan QRIS via DANA, GoPay, OVO, ShopeePay, atau Mobile Banking. Status dicek otomatis setiap 5 detik.</p>
+            <div class="trx-copy-box">
+              <span id="qrisIdTrx">IDTRX: -</span>
+              <button type="button" class="btn btn-sm" id="btnCopyIdTrx">Salin</button>
+            </div>
+          </div>
+
+          <div class="summary-box bevel-in" style="margin-top:8px;">
+            <div class="summary-row"><span class="k">Item:</span><span class="v" id="qrisItemSummary">-</span></div>
+            <div class="summary-row"><span class="k">Pembeli:</span><span class="v" id="qrisBuyerSummary">-</span></div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-danger" id="btnCancelPayment">Batalkan</button>
+            <button type="button" class="btn btn-navy" id="btnCheckPayment">Cek Status Pembayaran</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Success + Redirect WA -->
+        <div id="checkoutStepSuccess" class="hide">
+          <div class="summary-box bevel-in" style="background:#080c14;color:#ffffff;text-align:center;padding:14px;">
+            <div class="mono" style="color:var(--lime);font-size:18px;font-weight:900;">[ ✓ PEMBAYARAN BERHASIL ]</div>
+            <p class="small" style="color:#cbd5e1;" id="okSubText">Transaksi telah terkonfirmasi LUNAS. Klik tombol di bawah untuk mengirim bukti transaksi ke WhatsApp admin.</p>
+          </div>
+
+          <div id="pteroProvisionBox" class="creds-box bevel-in hide"></div>
+
+          <div class="summary-box bevel-in">
+            <div class="summary-row"><span class="k">ID Transaksi:</span><span class="v" id="okIdTrx">-</span></div>
+            <div class="summary-row"><span class="k">Produk &amp; Varian:</span><span class="v" id="okProduct">-</span></div>
+            <div class="summary-row"><span class="k">Total Dibayar:</span><span class="v" id="okTotal">-</span></div>
+            <div class="summary-row"><span class="k">Waktu:</span><span class="v" id="okTime">-</span></div>
+            <div class="summary-row"><span class="k">Status:</span><span class="v" style="color:#15803d;">LUNAS</span></div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn" id="btnCopyReceipt">Salin Bukti</button>
+            <a id="btnSendWaProof" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-navy">Kirim Bukti ke WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="adminLoginModal" data-open="false" aria-hidden="true">
+    <div class="dialog-win bevel-out" style="max-width:380px;" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+      <div class="title-bar">
+        <span class="title-text" id="adminLoginTitle">Login - Admin.exe</span>
+        <button type="button" class="win-ctrl" data-close="adminLoginModal" aria-label="Tutup">✕</button>
+      </div>
+      <div class="dialog-body">
+        <form id="adminLoginForm" class="form-grid">
+          <div class="field">
+            <label for="adminUser">Username</label>
+            <input type="text" id="adminUser" class="win-input" value="LutsV" required autocomplete="username">
+          </div>
+          <div class="field">
+            <label for="adminPass">Password</label>
+            <input type="password" id="adminPass" class="win-input" placeholder="Masukkan password admin" required autocomplete="current-password">
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn" data-close="adminLoginModal">Batal</button>
+            <button type="submit" class="btn btn-navy">Masuk Dashboard</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div class="modal-backdrop" id="adminModal" data-open="false" aria-hidden="true">
+    <div class="dialog-win wide bevel-out" role="dialog" aria-modal="true" aria-labelledby="adminDashTitle">
+      <div class="title-bar">
+        <span class="title-text" id="adminDashTitle">Admin Panel - NyxCode (LutsV)</span>
+        <button type="button" class="win-ctrl" data-close="adminModal" aria-label="Tutup">✕</button>
+      </div>
+      <div class="dialog-body">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <span class="small mono">Login aktif: <strong id="adminSessionUser">LutsV</strong></span>
+          <button type="button" class="btn btn-sm" id="btnAdminLogout">Keluar</button>
+        </div>
+
+        <div class="admin-tabs" id="adminTabs">
+          <button type="button" class="admin-tab" data-tab="ringkasan" data-state="active">Ringkasan</button>
+          <button type="button" class="admin-tab" data-tab="produk">Kelola Produk</button>
+          <button type="button" class="admin-tab" data-tab="transaksi">Riwayat Order</button>
+          <button type="button" class="admin-tab" data-tab="servers">Server Panel</button>
+          <button type="button" class="admin-tab" data-tab="gateway">Hero Payment</button>
+          <button type="button" class="admin-tab" data-tab="pengaturan">Pengaturan</button>
+        </div>
+
+        <!-- Tab: Ringkasan -->
+        <div id="tabRingkasan">
+          <div class="kpi-grid">
+            <div class="kpi-card bevel-in">
+              <div class="kpi-label">OMZET HARI INI</div>
+              <div class="kpi-val" id="kpiToday">Rp0</div>
+            </div>
+            <div class="kpi-card bevel-in">
+              <div class="kpi-label">OMZET BULAN INI</div>
+              <div class="kpi-val green" id="kpiMonth">Rp0</div>
+            </div>
+            <div class="kpi-card bevel-in">
+              <div class="kpi-label">TOTAL ORDER LUNAS</div>
+              <div class="kpi-val" id="kpiOrders">0</div>
+            </div>
+            <div class="kpi-card bevel-in">
+              <div class="kpi-label">PRODUK TERLARIS</div>
+              <div class="kpi-val" id="kpiBest" style="font-size:12px;">-</div>
+            </div>
+          </div>
+
+          <div class="table-wrap bevel-in">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kategori</th>
+                  <th>Produk</th>
+                  <th>Order Lunas</th>
+                  <th>Omzet</th>
+                </tr>
+              </thead>
+              <tbody id="catSummaryBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab: Kelola Produk -->
+        <div id="tabProduk" class="hide">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <strong>Daftar Produk &amp; Varian</strong>
+            <button type="button" class="btn btn-navy btn-sm" id="btnAddProduct">+ Tambah Produk</button>
+          </div>
+          <div class="table-wrap bevel-in">
+            <table>
+              <thead>
+                <tr>
+                  <th>Produk</th>
+                  <th>Kategori</th>
+                  <th>Varian &amp; Stok</th>
+                  <th>Harga Mulai</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab: Riwayat Order -->
+        <div id="tabTransaksi" class="hide">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <strong>Riwayat Transaksi</strong>
+            <button type="button" class="btn btn-sm" id="btnRefreshOrders">Muat Ulang</button>
+          </div>
+          <div class="table-wrap bevel-in">
+            <table>
+              <thead>
+                <tr>
+                  <th>IDTRX</th>
+                  <th>Pembeli</th>
+                  <th>Produk / Varian</th>
+                  <th>Nominal</th>
+                  <th>Status</th>
+                  <th>Waktu</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrderBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab: Server Panel (Pterodactyl Multi-Server + Failover) -->
+        <div id="tabServers" class="hide">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <div>
+              <strong>Server Panel Pterodactyl (Failover)</strong>
+              <div class="small muted">Server bertanda UTAMA dipakai dulu; jika gagal otomatis pindah ke server aktif lainnya.</div>
+            </div>
+            <button type="button" class="btn btn-navy btn-sm" id="btnAddServer">+ Tambah Server Panel</button>
+          </div>
+          <div id="pteroServerList"></div>
+        </div>
+
+        <!-- Tab: Hero Payment -->
+        <div id="tabGateway" class="hide">
+          <div class="summary-box bevel-in">
+            <div class="summary-row"><span class="k">Gateway:</span><span class="v">Hero Payment (QRIS)</span></div>
+            <div class="summary-row"><span class="k">Create / Check / Delete:</span><span class="v">/api/create · /check · /delete</span></div>
+            <div class="summary-row"><span class="k">Alias &amp; Mutasi:</span><span class="v">/api/dev</span></div>
+          </div>
+
+          <form id="aliasForm" class="form-row-2" style="margin-bottom:10px;align-items:end;">
+            <div class="field">
+              <label for="aliasInvoice">Update Alias Invoice</label>
+              <input type="text" id="aliasInvoice" class="win-input" placeholder="Contoh: NYX" required>
+            </div>
+            <button type="submit" class="btn btn-navy">Update Alias Invoice</button>
+          </form>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+            <strong>Mutasi User Hero Payment (Limit 10)</strong>
+            <button type="button" class="btn btn-sm" id="btnFetchMutasi">Tarik Mutasi Live</button>
+          </div>
+          <div class="table-wrap bevel-in">
+            <table>
+              <thead>
+                <tr>
+                  <th>IDTRX</th>
+                  <th>Nominal</th>
+                  <th>Status</th>
+                  <th>Waktu</th>
+                </tr>
+              </thead>
+              <tbody id="mutasiBody">
+                <tr><td colspan="4" class="muted" style="text-align:center;">Klik "Tarik Mutasi Live" untuk mengambil data dari Hero Payment.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab: Pengaturan Akun Admin -->
+        <div id="tabPengaturan" class="hide">
+          <div class="summary-box bevel-in">
+            <strong>Pengaturan Login Admin</strong>
+            <div class="small muted">Perubahan berlaku langsung di browser ini (localStorage). Jika deploy di Vercel, samakan juga nilai <code>ADMIN_USERNAME</code> &amp; <code>ADMIN_PASSWORD</code> di Environment Variables.</div>
+          </div>
+          <form id="adminSettingsForm" class="form-grid" style="max-width:440px;">
+            <div class="field">
+              <label for="setAdminUser">Username Admin Baru</label>
+              <input type="text" id="setAdminUser" class="win-input" placeholder="LutsV" required>
+            </div>
+            <div class="field">
+              <label for="setCurrentPass">Password Saat Ini</label>
+              <input type="password" id="setCurrentPass" class="win-input" placeholder="Masukkan password lama" required>
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="setNewPass">Password Baru</label>
+                <input type="password" id="setNewPass" class="win-input" placeholder="Kosongkan jika tidak ganti">
+              </div>
+              <div class="field">
+                <label for="setConfirmPass">Ulangi Password Baru</label>
+                <input type="password" id="setConfirmPass" class="win-input" placeholder="Ulangi password baru">
+              </div>
+            </div>
+            <div>
+              <button type="submit" class="btn btn-navy">Simpan Pengaturan</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Add/Edit Modal -->
+  <div class="modal-backdrop" id="productFormModal" data-open="false" aria-hidden="true">
+    <div class="dialog-win bevel-out" style="max-width:580px;" role="dialog" aria-modal="true" aria-labelledby="pfTitle">
+      <div class="title-bar">
+        <span class="title-text" id="pfTitle">Tambah Produk</span>
+        <button type="button" class="win-ctrl" data-close="productFormModal" aria-label="Tutup">✕</button>
+      </div>
+      <div class="dialog-body">
+        <form id="productForm" class="form-grid">
+          <input type="hidden" id="pfId">
+          <div class="form-row-2">
+            <div class="field">
+              <label for="pfName">Nama Produk</label>
+              <input type="text" id="pfName" class="win-input" placeholder="Contoh: Panel Pterodactyl Private" required>
+            </div>
+            <div class="field">
+              <label for="pfCategory">Kategori</label>
+              <select id="pfCategory" class="win-select" required>
+                <option value="Panel">Panel</option>
+                <option value="SC">SC (Script)</option>
+                <option value="Aplikasi">Aplikasi</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="pfDesc">Deskripsi Singkat</label>
+            <textarea id="pfDesc" class="win-textarea" placeholder="Jelaskan fitur utama, proteksi, atau garansi..." required></textarea>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <label class="small" style="font-weight:700;">Varian, Harga (Rp) &amp; Stok</label>
+              <button type="button" class="btn btn-sm" id="btnAddVariantRow">+ Varian</button>
+            </div>
+            <div id="variantRows" class="form-grid" style="gap:6px;"></div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn" data-close="productFormModal">Batal</button>
+            <button type="submit" class="btn btn-navy">Simpan Produk</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- README Modal -->
+  <div class="modal-backdrop" id="readmeModal" data-open="false" aria-hidden="true">
+    <div class="dialog-win bevel-out" style="max-width:440px;" role="dialog" aria-modal="true" aria-labelledby="readmeTitle">
+      <div class="title-bar">
+        <span class="title-text" id="readmeTitle">README.TXT - Notepad</span>
+        <button type="button" class="win-ctrl" data-close="readmeModal" aria-label="Tutup">✕</button>
+      </div>
+      <div class="dialog-body">
+        <div class="win-input mono" style="min-height:140px;white-space:pre-line;line-height:1.45;">=== PANEL PTERODACTYL NYXCODE ===
+Layanan panel private untuk kebutuhan bot,
+server, dan project anda.
+
+- Proteksi aktif & performa stabil tanpa delay
+- Garansi penuh 30 hari
+- Pembayaran QRIS Hero Payment
+- Halaman sukses -> tombol kirim bukti ke WA
+
+Kontak Admin:
+WA   : 6283130815734
+Tele : t.me/Luts_V</div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-navy" data-close="readmeModal">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pterodactyl Server Add/Edit Modal -->
+  <div class="modal-backdrop" id="serverFormModal" data-open="false" aria-hidden="true">
+    <div class="dialog-win bevel-out" style="max-width:480px;" role="dialog" aria-modal="true" aria-labelledby="sfTitle">
+      <div class="title-bar">
+        <span class="title-text" id="sfTitle">Tambah Server Panel</span>
+        <button type="button" class="win-ctrl" data-close="serverFormModal" aria-label="Tutup">✕</button>
+      </div>
+      <div class="dialog-body">
+        <form id="serverForm" class="form-grid">
+          <input type="hidden" id="sfId">
+          <div class="field">
+            <label for="sfName">Nama</label>
+            <input type="text" id="sfName" class="win-input" placeholder="Panel 2 (cadangan)" required>
+          </div>
+          <div class="field">
+            <label for="sfDomain">Domain panel</label>
+            <input type="url" id="sfDomain" class="win-input" placeholder="https://panel.domainkamu.com" required>
+          </div>
+          <div class="field">
+            <label for="sfPtla">PTLA (Application API key)</label>
+            <input type="text" id="sfPtla" class="win-input mono" placeholder="ptla_..." required>
+          </div>
+          <div class="field">
+            <label for="sfPtlc">PTLC (Client API key)</label>
+            <input type="text" id="sfPtlc" class="win-input mono" placeholder="ptlc_...">
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="sfNest">Nest ID</label>
+              <input type="number" id="sfNest" class="win-input" value="5" min="1" required>
+            </div>
+            <div class="field">
+              <label for="sfEgg">Egg ID</label>
+              <input type="number" id="sfEgg" class="win-input" value="15" min="1" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="sfLocation">Location ID</label>
+            <input type="number" id="sfLocation" class="win-input" value="1" min="1" required>
+          </div>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;">
+            <input type="checkbox" id="sfActive" checked>
+            <span>Aktif (dipakai untuk pesanan &amp; failover)</span>
+          </label>
+          <div class="modal-actions">
+            <button type="button" class="btn" data-close="serverFormModal">Batal</button>
+            <button type="submit" class="btn btn-navy">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div class="modal-backdrop" id="confirmModal" data-open="false" aria-hidden="true">
+    <div class="dialog-win bevel-out" style="max-width:360px;" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="title-bar">
+        <span class="title-text" id="confirmTitle">Konfirmasi Hapus</span>
+        <button type="button" class="win-ctrl" data-close="confirmModal" aria-label="Tutup">✕</button>
+      </div>
+      <div class="dialog-body">
+        <p id="confirmMessage" style="margin-bottom:10px;">Yakin ingin menghapus item ini?</p>
+        <div class="modal-actions">
+          <button type="button" class="btn" data-close="confirmModal">Batal</button>
+          <button type="button" class="btn btn-danger" id="btnConfirmYes">Hapus</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const CONFIG = {
+        storeName: 'Panel Pterodactyl NyxCode',
+        whatsapp: '6283130815734',
+        telegram: 'https://t.me/Luts_V',
+        channelWa: 'https://whatsapp.com/channel/0029VbDnvgaK5cDHZwCXeO1f',
+        adminUsername: 'LutsV',
+        apiBase: '/api',
+        storageProducts: 'nyxcode_products_v3',
+        storageOrders: 'nyxcode_orders_v1',
+        storageAdminUser: 'nyxcode_admin_user_v1',
+        storageAdminPass: 'nyxcode_admin_pass_v1',
+        storageServers: 'nyxcode_ptero_servers_v1'
+      };
+
+      const DEFAULT_PRODUCTS = [
+        {
+          id: 'prod-panel-1-5',
+          name: 'Panel Pterodactyl 1–5 GB',
+          category: 'Panel',
+          desc: 'Panel private untuk bot WhatsApp, Telegram, dan project ringan. Sistem proteksi aktif, performa stabil tanpa delay, dan garansi penuh 30 hari.',
+          variants: [
+            { id: 'p1', name: '1 GB', price: 1000, stock: 25, ram: 1024, disk: 1024, cpu: 50, autoCreate: true },
+            { id: 'p2', name: '2 GB', price: 1500, stock: 25, ram: 2048, disk: 2048, cpu: 75, autoCreate: true },
+            { id: 'p3', name: '3 GB', price: 2000, stock: 20, ram: 3072, disk: 3072, cpu: 100, autoCreate: true },
+            { id: 'p4', name: '4 GB', price: 2500, stock: 20, ram: 4096, disk: 4096, cpu: 125, autoCreate: true },
+            { id: 'p5', name: '5 GB', price: 3000, stock: 15, ram: 5120, disk: 5120, cpu: 150, autoCreate: true }
+          ]
+        },
+        {
+          id: 'prod-panel-6-10',
+          name: 'Panel Pterodactyl 6–10 GB',
+          category: 'Panel',
+          desc: 'Resource lebih lega untuk bot aktif 24/7 dan multi-fitur. Dilengkapi proteksi, anti-delay, dan garansi penuh 30 hari.',
+          variants: [
+            { id: 'p6', name: '6 GB', price: 3500, stock: 15, ram: 6144, disk: 6144, cpu: 175, autoCreate: true },
+            { id: 'p7', name: '7 GB', price: 5000, stock: 12, ram: 7168, disk: 7168, cpu: 200, autoCreate: true },
+            { id: 'p8', name: '8 GB', price: 6000, stock: 12, ram: 8192, disk: 8192, cpu: 225, autoCreate: true },
+            { id: 'p9', name: '9 GB', price: 7500, stock: 10, ram: 9216, disk: 9216, cpu: 250, autoCreate: true },
+            { id: 'p10', name: '10 GB', price: 8500, stock: 10, ram: 10240, disk: 10240, cpu: 300, autoCreate: true }
+          ]
+        },
+        {
+          id: 'prod-panel-unli',
+          name: 'Panel Unlimited',
+          category: 'Panel',
+          desc: 'Alokasi resource unlimited untuk kebutuhan bot berat, server, dan project anda dengan garansi penuh 30 hari.',
+          variants: [
+            { id: 'punli', name: 'Unlimited', price: 10000, stock: 10, ram: 0, disk: 0, cpu: 0, autoCreate: true }
+          ]
+        },
+        {
+          id: 'prod-reseller',
+          name: 'Reseller Panel',
+          category: 'Panel',
+          desc: 'Akses reseller untuk buat dan jual panel private ke pelanggan dengan performa stabil dan garansi 30 hari.',
+          variants: [
+            { id: 'pres', name: 'Reseller', price: 15000, stock: 10 }
+          ]
+        },
+        {
+          id: 'prod-admin-panel',
+          name: 'Admin Panel',
+          category: 'Panel',
+          desc: 'Akses admin panel untuk kelola server, user, dan resource panel private dengan proteksi aktif.',
+          variants: [
+            { id: 'padm', name: 'Admin Panel', price: 20000, stock: 8 }
+          ]
+        },
+        {
+          id: 'prod-partner-panel',
+          name: 'Partner Panel',
+          category: 'Panel',
+          desc: 'Paket partner panel dengan hak akses lebih luas untuk manajemen reseller dan kebutuhan skala besar.',
+          variants: [
+            { id: 'ppart', name: 'Partner Panel', price: 35000, stock: 5 }
+          ]
+        },
+        {
+          id: 'prod-owner-panel',
+          name: 'Owner Panel',
+          category: 'Panel',
+          desc: 'Akses penuh tier Owner untuk pengelolaan server private, partner, reseller, dan project prioritas.',
+          variants: [
+            { id: 'pown', name: 'Owner', price: 50000, stock: 3 }
+          ]
+        }
+      ];
+
+      function readStore(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function writeStore(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (err) {}
+      }
+
+      let products = readStore(CONFIG.storageProducts, DEFAULT_PRODUCTS);
+      if (!Array.isArray(products) || !products.length) products = DEFAULT_PRODUCTS.slice();
+
+      let orders = readStore(CONFIG.storageOrders, []);
+      if (!Array.isArray(orders)) orders = [];
+
+      let pteroServers = readStore(CONFIG.storageServers, []);
+      if (!Array.isArray(pteroServers)) pteroServers = [];
+
+      let activeCategory = 'ALL';
+      let searchQuery = '';
+      let viewMode = 'list';
+      let selectedVariants = {};
+      let activeOrder = null;
+      let pollTimer = null;
+      let adminSession = { loggedIn: false, user: CONFIG.adminUsername, token: '' };
+      let confirmCallback = null;
+
+      function formatRupiah(num) {
+        return 'Rp' + (Number(num) || 0).toLocaleString('id-ID');
+      }
+
+      function escHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function formatTime(iso) {
+        try {
+          return new Date(iso).toLocaleString('id-ID', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+        } catch (err) {
+          return String(iso || '-');
+        }
+      }
+
+      function updateClock() {
+        const el = document.getElementById('trayClock');
+        if (!el) return;
+        const now = new Date();
+        el.textContent = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function showToast(msg, type) {
+        const wrap = document.getElementById('toastWrap');
+        if (!wrap) return;
+        const el = document.createElement('div');
+        el.className = 'toast' + (type ? ' ' + type : '');
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(function () { el.remove(); }, 3200);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Berhasil disalin!', 'success');
+          }).catch(function () { fallbackCopy(text); });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Berhasil disalin!', 'success');
+        } catch (err) {
+          showToast('Gagal menyalin teks.', 'error');
+        }
+        ta.remove();
+      }
+
+      function closeStartMenu() {
+        const sm = document.getElementById('startMenu');
+        if (sm) {
+          sm.setAttribute('data-open', 'false');
+          sm.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      function openModal(id) {
+        closeStartMenu();
+        const m = document.getElementById(id);
+        if (!m) return;
+        m.setAttribute('data-open', 'true');
+        m.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+      }
+
+      function closeModal(id) {
+        const m = document.getElementById(id);
+        if (!m) return;
+        m.setAttribute('data-open', 'false');
+        m.setAttribute('aria-hidden', 'true');
+        const anyOpen = document.querySelector('.modal-backdrop[data-open="true"]');
+        if (!anyOpen) document.body.classList.remove('modal-open');
+        if (id === 'checkoutModal') stopPolling();
+      }
+
+      function stopPolling() {
+        if (pollTimer) {
+          clearInterval(pollTimer);
+          pollTimer = null;
+        }
+      }
+
+      function getSelectedVariant(product) {
+        if (!product.variants || !product.variants.length) return null;
+        const chosenId = selectedVariants[product.id];
+        const found = product.variants.find(function (v) { return v.id === chosenId; });
+        if (found) return found;
+        const inStock = product.variants.find(function (v) { return Number(v.stock) > 0; });
+        return inStock || product.variants[0];
+      }
+
+      function getCategorySvg(cat) {
+        if (cat === 'Panel') {
+          return '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><line x1="7" y1="7" x2="7.01" y2="7"/><line x1="7" y1="17" x2="7.01" y2="17"/></svg>';
+        }
+        if (cat === 'SC') {
+          return '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>';
+        }
+        return '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>';
+      }
+
+      function setActiveCategory(cat) {
+        activeCategory = cat;
+        document.querySelectorAll('#categoryTabs .nav-row[data-cat]').forEach(function (el) {
+          el.setAttribute('data-state', el.getAttribute('data-cat') === cat ? 'active' : 'idle');
+        });
+        renderCatalog();
+      }
+
+      function renderCatalog() {
+        const grid = document.getElementById('productGrid');
+        const statEl = document.getElementById('statActiveProducts');
+        const countLabel = document.getElementById('listingCountLabel');
+        if (statEl) statEl.textContent = String(products.length);
+        if (!grid) return;
+
+        grid.setAttribute('data-view', viewMode);
+        document.querySelectorAll('[data-view-btn]').forEach(function (b) {
+          b.setAttribute('data-state', b.getAttribute('data-view-btn') === viewMode ? 'active' : 'idle');
+        });
+
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = products.filter(function (p) {
+          const matchCat = activeCategory === 'ALL' || p.category === activeCategory;
+          const matchQ = !q ||
+            p.name.toLowerCase().includes(q) ||
+            p.desc.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        if (countLabel) {
+          countLabel.textContent = 'showing ' + filtered.length + ' of ' + products.length + ' listings';
+        }
+
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="empty-term">Tidak ada produk yang cocok dengan filter / pencarian.</div>';
+          return;
+        }
+
+        grid.innerHTML = filtered.map(function (p) {
+          const v = getSelectedVariant(p);
+          const vStock = v ? (Number(v.stock) || 0) : 0;
+          const badgeClass = p.category === 'Panel' ? 'badge-new' : (p.category === 'SC' ? 'badge-hot' : 'badge-app');
+          const badgeText = p.category === 'Panel' ? 'PRIVATE' : (p.category === 'SC' ? 'SCRIPT' : 'APP');
+
+          const pillsHtml = (p.variants || []).map(function (vr) {
+            const isActive = v && vr.id === v.id;
+            const dis = Number(vr.stock) <= 0 ? 'disabled' : '';
+            return '<button type="button" class="var-pill" data-action="pick-variant" data-pid="' + escHtml(p.id) + '" data-vid="' + escHtml(vr.id) + '" data-state="' + (isActive ? 'active' : 'idle') + '" ' + dis + '>' + escHtml(vr.name) + '</button>';
+          }).join('');
+
+          return (
+            '<article class="listing-row" data-pid="' + escHtml(p.id) + '">' +
+              '<div class="pixel-icon" aria-hidden="true">' + getCategorySvg(p.category) + '</div>' +
+              '<div class="listing-info">' +
+                '<div class="listing-title-line">' +
+                  '<h3 class="listing-title">' + escHtml(p.name) + '</h3>' +
+                  '<span class="badge-retro ' + badgeClass + '">' + badgeText + '</span>' +
+                '</div>' +
+                '<p class="listing-desc">' + escHtml(p.desc) + '</p>' +
+                '<div class="listing-tags">[ ' + escHtml(p.category) + ' ] [ Stok: ' + vStock + ' ] [ Garansi 30h ]</div>' +
+                '<div class="variant-pills">' + pillsHtml + '</div>' +
+              '</div>' +
+              '<div class="listing-cta">' +
+                '<div style="text-align:right;">' +
+                  '<div class="price-retro">' + formatRupiah(v ? v.price : 0) + '</div>' +
+                  '<div class="status-retro ' + (vStock <= 0 ? 'out' : '') + '"><span class="' + (vStock <= 0 ? 'dot-red' : 'dot-lime') + '"></span>' + (vStock <= 0 ? 'HABIS' : 'ONLINE') + '</div>' +
+                '</div>' +
+                '<button type="button" class="btn btn-sm" data-action="buy-product" data-pid="' + escHtml(p.id) + '" ' + (vStock <= 0 ? 'disabled' : '') + '>' + (vStock <= 0 ? '[ Habis ]' : '[ Beli QRIS ]') + '</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      // Checkout Flow
+      function openCheckout(productId) {
+        const p = products.find(function (x) { return x.id === productId; });
+        if (!p) return;
+        const v = getSelectedVariant(p);
+        if (!v || Number(v.stock) <= 0) {
+          showToast('Stok varian ini sedang habis.', 'error');
+          return;
+        }
+
+        activeOrder = {
+          productId: p.id,
+          productName: p.name,
+          category: p.category,
+          variantId: v.id,
+          variantName: v.name,
+          amount: Number(v.price) || 0,
+          autoCreate: Boolean(v.autoCreate),
+          ram: v.ram !== undefined ? Number(v.ram) : 1024,
+          disk: v.disk !== undefined ? Number(v.disk) : 1024,
+          cpu: v.cpu !== undefined ? Number(v.cpu) : 50,
+          idtrx: '',
+          buyerName: '',
+          buyerWa: '',
+          buyerNote: '',
+          qrUrl: '',
+          status: 'PENDING',
+          createdAt: new Date().toISOString()
+        };
+
+        document.getElementById('coProdName').textContent = p.name;
+        document.getElementById('coVarName').textContent = v.name;
+        document.getElementById('coVarStock').textContent = String(v.stock);
+        document.getElementById('coTotal').textContent = formatRupiah(v.price);
+
+        document.getElementById('checkoutStepForm').classList.remove('hide');
+        document.getElementById('checkoutStepQris').classList.add('hide');
+        document.getElementById('checkoutStepSuccess').classList.add('hide');
+        openModal('checkoutModal');
+      }
+
+      function normalizeQrUrl(data) {
+        if (!data) return '';
+        const d = data.data || data.result || data;
+        const url = d.qr_url || d.qrUrl || d.qris_url || d.image || d.qr_image || d.qr || '';
+        if (typeof url === 'string' && (url.startsWith('https://') || url.startsWith('data:image/'))) return url;
+        return '';
+      }
+
+      function normalizeIdTrx(data) {
+        if (!data) return '';
+        const d = data.data || data.result || data;
+        return String(d.idtrx || d.id_trx || d.trx_id || d.invoice || d.id || '');
+      }
+
+      function isPaidResponse(data) {
+        if (!data) return false;
+        const d = data.data || data.result || data;
+        const st = String(d.status || d.payment_status || data.status || '').toUpperCase();
+        return ['PAID', 'SUCCESS', 'LUNAS', 'SETTLED', 'BERHASIL', 'DONE'].some(function (k) {
+          return st.includes(k);
+        });
+      }
+
+      async function createPaymentSubmit(e) {
+        e.preventDefault();
+        if (!activeOrder) return;
+        const name = document.getElementById('buyerName').value.trim();
+        const wa = document.getElementById('buyerWa').value.trim();
+        const note = document.getElementById('buyerNote').value.trim();
+        if (!name || !wa) {
+          showToast('Lengkapi nama dan nomor WhatsApp aktif.', 'error');
+          return;
+        }
+
+        activeOrder.buyerName = name;
+        activeOrder.buyerWa = wa;
+        activeOrder.buyerNote = note;
+        activeOrder.createdAt = new Date().toISOString();
+
+        const btn = document.getElementById('btnCreatePayment');
+        btn.disabled = true;
+        btn.textContent = 'Membuat QRIS...';
+
+        document.getElementById('checkoutStepForm').classList.add('hide');
+        document.getElementById('checkoutStepQris').classList.remove('hide');
+        document.getElementById('qrisAmountDisplay').textContent = formatRupiah(activeOrder.amount);
+        document.getElementById('qrisItemSummary').textContent = activeOrder.productName + ' (' + activeOrder.variantName + ')';
+        document.getElementById('qrisBuyerSummary').textContent = name + ' · ' + wa;
+        document.getElementById('qrisStatusBadge').className = 'qris-status';
+        document.getElementById('qrisStatusBadge').textContent = '● Menghubungkan QRIS...';
+        document.getElementById('qrisImage').classList.add('hide');
+        document.getElementById('qrisPlaceholder').classList.remove('hide');
+        document.getElementById('qrisPlaceholder').textContent = 'Memuat kode QRIS dari Hero Payment...';
+
+        try {
+          const res = await fetch(CONFIG.apiBase + '/create?amount=' + encodeURIComponent(activeOrder.amount), {
+            method: 'GET',
+            headers: { 'Accept': 'application/json' }
+          });
+          const data = await res.json();
+          if (!res.ok || data.error) throw new Error(data.error || data.message || 'Gagal membuat transaksi QRIS.');
+
+          const idtrx = normalizeIdTrx(data);
+          const qrUrl = normalizeQrUrl(data);
+          if (!idtrx) throw new Error('ID transaksi tidak diterima dari gateway.');
+
+          activeOrder.idtrx = idtrx;
+          activeOrder.qrUrl = qrUrl;
+
+          document.getElementById('qrisIdTrx').textContent = 'IDTRX: ' + idtrx;
+          document.getElementById('qrisStatusBadge').textContent = '● Menunggu Pembayaran';
+
+          if (qrUrl) {
+            const img = document.getElementById('qrisImage');
+            img.src = qrUrl;
+            img.classList.remove('hide');
+            document.getElementById('qrisPlaceholder').classList.add('hide');
+          } else {
+            document.getElementById('qrisPlaceholder').textContent = 'QRIS siap — gunakan IDTRX untuk cek status pembayaran.';
+          }
+
+          saveOrderRecord(activeOrder);
+          startPolling();
+        } catch (err) {
+          document.getElementById('qrisStatusBadge').className = 'qris-status error';
+          document.getElementById('qrisStatusBadge').textContent = '● Gateway Belum Terhubung';
+          document.getElementById('qrisPlaceholder').textContent =
+            'Koneksi ke /api/create gagal. Pastikan sudah di-deploy di Vercel dengan HERO_PAY_APIKEY aktif.';
+          showToast(err.message || 'Gagal membuat QRIS.', 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Buat QRIS Pembayaran';
+        }
+      }
+
+      function saveOrderRecord(order) {
+        const idx = orders.findIndex(function (o) { return o.idtrx && o.idtrx === order.idtrx; });
+        if (idx >= 0) {
+          orders[idx] = Object.assign({}, orders[idx], order);
+        } else {
+          orders.unshift(Object.assign({}, order));
+        }
+        writeStore(CONFIG.storageOrders, orders);
+      }
+
+      function startPolling() {
+        stopPolling();
+        pollTimer = setInterval(function () {
+          if (activeOrder && activeOrder.idtrx && activeOrder.status === 'PENDING') {
+            checkPaymentStatus(true);
+          }
+        }, 5000);
+      }
+
+      async function checkPaymentStatus(silent) {
+        if (!activeOrder || !activeOrder.idtrx) {
+          if (!silent) showToast('ID transaksi belum tersedia.', 'error');
+          return;
+        }
+        const badge = document.getElementById('qrisStatusBadge');
+        if (!silent) {
+          badge.className = 'qris-status';
+          badge.textContent = '● Mengecek status...';
+        }
+        try {
+          const res = await fetch(CONFIG.apiBase + '/check?idtrx=' + encodeURIComponent(activeOrder.idtrx), {
+            method: 'GET',
+            headers: { 'Accept': 'application/json' }
+          });
+          const data = await res.json();
+          if (isPaidResponse(data)) {
+            completeOrderPaid();
+          } else if (!silent) {
+            badge.className = 'qris-status';
+            badge.textContent = '● Belum Dibayar — Menunggu';
+            showToast('Pembayaran belum masuk, silakan coba lagi setelah scan.');
+          }
+        } catch (err) {
+          if (!silent) {
+            badge.className = 'qris-status error';
+            badge.textContent = '● Gagal Mengecek';
+            showToast('Tidak dapat menghubungi endpoint cek pembayaran.', 'error');
+          }
+        }
+      }
+
+      async function cancelActivePayment() {
+        stopPolling();
+        if (activeOrder && activeOrder.idtrx) {
+          try {
+            await fetch(CONFIG.apiBase + '/delete?idtrx=' + encodeURIComponent(activeOrder.idtrx), {
+              method: 'GET',
+              headers: { 'Accept': 'application/json' }
+            });
+          } catch (err) {}
+          activeOrder.status = 'CANCELLED';
+          saveOrderRecord(activeOrder);
+        }
+        showToast('Transaksi dibatalkan.');
+        closeModal('checkoutModal');
+      }
+
+      function buildReceiptText(o) {
+        return [
+          '*BUKTI PEMBAYARAN — ' + CONFIG.storeName.toUpperCase() + '*',
+          'ID Transaksi: ' + (o.idtrx || '-'),
+          'Produk: ' + o.productName,
+          'Varian: ' + o.variantName,
+          'Total Bayar: ' + formatRupiah(o.amount),
+          'Status: LUNAS (QRIS Hero Payment)',
+          o.panelInfo ? ('Panel Login: ' + o.panelInfo.domain + '\nUsername: ' + o.panelInfo.username + '\nEmail: ' + o.panelInfo.email + '\nPassword: ' + o.panelInfo.password) : '',
+          'Nama: ' + (o.buyerName || '-'),
+          'No. WA Pembeli: ' + (o.buyerWa || '-'),
+          o.buyerNote ? 'Catatan: ' + o.buyerNote : '',
+          'Waktu: ' + formatTime(o.paidAt || o.createdAt),
+          '',
+          'Halo admin, pembayaran saya sudah berhasil. Mohon diproses ya!'
+        ].filter(Boolean).join('\n');
+      }
+
+      function completeOrderPaid() {
+        stopPolling();
+        if (!activeOrder) return;
+        activeOrder.status = 'PAID';
+        activeOrder.paidAt = new Date().toISOString();
+        saveOrderRecord(activeOrder);
+
+        const prod = products.find(function (p) { return p.id === activeOrder.productId; });
+        if (prod) {
+          const vr = (prod.variants || []).find(function (v) { return v.id === activeOrder.variantId; });
+          if (vr && Number(vr.stock) > 0) {
+            vr.stock = Number(vr.stock) - 1;
+            writeStore(CONFIG.storageProducts, products);
+          }
+        }
+        renderCatalog();
+
+        const receipt = buildReceiptText(activeOrder);
+        document.getElementById('okIdTrx').textContent = activeOrder.idtrx || '-';
+        document.getElementById('okProduct').textContent = activeOrder.productName + ' (' + activeOrder.variantName + ')';
+        document.getElementById('okTotal').textContent = formatRupiah(activeOrder.amount);
+        document.getElementById('okTime').textContent = formatTime(activeOrder.paidAt);
+        document.getElementById('btnSendWaProof').href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(receipt);
+
+        const pBox = document.getElementById('pteroProvisionBox');
+        const okSub = document.getElementById('okSubText');
+        pBox.classList.add('hide');
+        pBox.innerHTML = '';
+
+        document.getElementById('checkoutStepQris').classList.add('hide');
+        document.getElementById('checkoutStepSuccess').classList.remove('hide');
+        showToast('Pembayaran LUNAS! Silakan kirim bukti ke WhatsApp.', 'success');
+
+        if (activeOrder.autoCreate) {
+          pBox.classList.remove('hide');
+          pBox.textContent = 'Sedang membuat akun & server panel otomatis...';
+          okSub.textContent = 'Pembayaran LUNAS! Sistem sedang memproses pembuatan panel otomatis.';
+          provisionPanelAuto(activeOrder);
+        } else {
+          okSub.textContent = 'Transaksi telah terkonfirmasi LUNAS. Klik tombol di bawah untuk mengirim bukti transaksi ke WhatsApp admin.';
+        }
+      }
+
+      async function provisionPanelAuto(order) {
+        const pBox = document.getElementById('pteroProvisionBox');
+        const okSub = document.getElementById('okSubText');
+        const orderedServers = getOrderedActiveServers();
+        try {
+          const res = await fetch(CONFIG.apiBase + '/ptero?action=provision', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              idtrx: order.idtrx,
+              buyerName: order.buyerName,
+              variantName: order.variantName,
+              ram: order.ram,
+              disk: order.disk,
+              cpu: order.cpu,
+              servers: orderedServers
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || 'Auto-create panel gagal.');
+          }
+          order.panelInfo = data.panel;
+          saveOrderRecord(order);
+          pBox.innerHTML =
+            '<div style="color:var(--lime);font-weight:700;margin-bottom:4px;">[ PANEL SIAP DIGUNAKAN ]</div>' +
+            'Domain: ' + escHtml(data.panel.domain) + '<br>' +
+            'Username: ' + escHtml(data.panel.username) + '<br>' +
+            'Email: ' + escHtml(data.panel.email) + '<br>' +
+            'Password: ' + escHtml(data.panel.password) + '<br>' +
+            'Node: ' + escHtml(data.panel.usedServer || '-') + ' (Server #' + escHtml(data.panel.serverId) + ')';
+          okSub.textContent = 'Panel otomatis berhasil dibuat! Simpan data login di bawah atau kirim bukti ke WhatsApp.';
+          document.getElementById('btnSendWaProof').href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(buildReceiptText(order));
+          showToast('Panel otomatis berhasil dibuat!', 'success');
+        } catch (err) {
+          pBox.innerHTML =
+            '<div style="color:var(--yellow);font-weight:700;margin-bottom:4px;">[ INFO PROVISIONING ]</div>' +
+            escHtml(err.message || 'Gagal auto-create panel.') + '<br>' +
+            'Silakan klik tombol Kirim Bukti ke WhatsApp agar admin aktivasi manual.';
+          okSub.textContent = 'Pembayaran LUNAS. Kirim bukti ke WhatsApp untuk aktivasi panel.';
+        }
+      }
+
+      function maskKey(k) {
+        const s = String(k || '').trim();
+        if (!s) return '-';
+        if (s.length <= 10) return s.slice(0, 4) + '...';
+        return s.slice(0, 8) + '...';
+      }
+
+      function getOrderedActiveServers() {
+        const actives = pteroServers.filter(function (x) { return x.active !== false; });
+        return actives.sort(function (a, b) {
+          return (b.isPrimary ? 1 : 0) - (a.isPrimary ? 1 : 0);
+        });
+      }
+
+      function renderPteroServers() {
+        const wrap = document.getElementById('pteroServerList');
+        if (!wrap) return;
+        if (!pteroServers.length) {
+          wrap.innerHTML = '<div class="summary-box bevel-in" style="text-align:center;">Belum ada server panel. Klik <strong>+ Tambah Server Panel</strong> untuk menghubungkan Pterodactyl (PTLA/PTLC).<br><span class="small muted">Server juga bisa diset melalui Environment Variables Vercel (PTERO_SERVERS_JSON).</span></div>';
+          return;
+        }
+        wrap.innerHTML = pteroServers.map(function (srv, idx) {
+          const isMain = Boolean(srv.isPrimary);
+          return (
+            '<div class="ptero-card bevel-in">' +
+              '<div class="ptero-card-head">' +
+                '<span>' + escHtml(srv.name || ('Server ' + (idx + 1))) + '</span>' +
+                (isMain ? '<span class="ptero-badge">UTAMA</span>' : '') +
+                (srv.active === false ? '<span class="ptero-badge off">NONAKTIF</span>' : '') +
+              '</div>' +
+              '<div class="ptero-meta">' +
+                escHtml(srv.domain) + '<br>' +
+                'PTLA ' + escHtml(maskKey(srv.ptla)) + ' · PTLC ' + escHtml(maskKey(srv.ptlc)) + ' · nest ' + escHtml(srv.nestId) + ' · egg ' + escHtml(srv.eggId) + ' · lokasi ' + escHtml(srv.locationId) +
+              '</div>' +
+              '<div class="ptero-actions">' +
+                '<button type="button" class="btn btn-sm btn-cyan" data-action="test-server" data-sid="' + escHtml(srv.id) + '">Tes koneksi</button>' +
+                (!isMain ? '<button type="button" class="btn btn-sm" data-action="primary-server" data-sid="' + escHtml(srv.id) + '">Jadikan utama</button>' : '') +
+                '<button type="button" class="btn btn-sm" data-action="edit-server" data-sid="' + escHtml(srv.id) + '">Edit</button>' +
+                '<button type="button" class="btn btn-sm btn-danger" data-action="delete-server" data-sid="' + escHtml(srv.id) + '">Hapus</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function openServerForm(srv) {
+        document.getElementById('sfTitle').textContent = srv ? 'Edit server panel' : 'Tambah server panel';
+        document.getElementById('sfId').value = srv ? srv.id : '';
+        document.getElementById('sfName').value = srv ? srv.name : '';
+        document.getElementById('sfDomain').value = srv ? srv.domain : '';
+        document.getElementById('sfPtla').value = srv ? srv.ptla : '';
+        document.getElementById('sfPtlc').value = srv ? (srv.ptlc || '') : '';
+        document.getElementById('sfNest').value = srv ? srv.nestId : 5;
+        document.getElementById('sfEgg').value = srv ? srv.eggId : 15;
+        document.getElementById('sfLocation').value = srv ? srv.locationId : 1;
+        document.getElementById('sfActive').checked = srv ? (srv.active !== false) : true;
+        openModal('serverFormModal');
+      }
+
+      function saveServerForm(e) {
+        e.preventDefault();
+        const id = document.getElementById('sfId').value.trim();
+        const domain = document.getElementById('sfDomain').value.trim().replace(/\/+$/, '');
+        const item = {
+          id: id || ('srv_' + Date.now()),
+          name: document.getElementById('sfName').value.trim(),
+          domain: domain,
+          ptla: document.getElementById('sfPtla').value.trim(),
+          ptlc: document.getElementById('sfPtlc').value.trim(),
+          nestId: Number(document.getElementById('sfNest').value) || 5,
+          eggId: Number(document.getElementById('sfEgg').value) || 15,
+          locationId: Number(document.getElementById('sfLocation').value) || 1,
+          active: document.getElementById('sfActive').checked,
+          isPrimary: false
+        };
+        if (id) {
+          const idx = pteroServers.findIndex(function (x) { return x.id === id; });
+          if (idx >= 0) {
+            item.isPrimary = Boolean(pteroServers[idx].isPrimary);
+            pteroServers[idx] = item;
+          }
+          showToast('Server panel diperbarui.', 'success');
+        } else {
+          if (!pteroServers.length) item.isPrimary = true;
+          pteroServers.push(item);
+          showToast('Server panel ditambahkan.', 'success');
+        }
+        writeStore(CONFIG.storageServers, pteroServers);
+        renderPteroServers();
+        closeModal('serverFormModal');
+      }
+
+      async function testPteroServer(sid) {
+        const srv = pteroServers.find(function (x) { return x.id === sid; });
+        if (!srv) return;
+        showToast('Mengetes koneksi ke ' + srv.name + '...');
+        try {
+          const res = await fetch(CONFIG.apiBase + '/ptero?action=test', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Admin-Password': adminSession.token
+            },
+            body: JSON.stringify({ server: srv })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || 'Koneksi gagal.');
+          showToast('Terhubung! Egg: ' + (data.eggName || 'OK') + ' di ' + srv.name, 'success');
+        } catch (err) {
+          showToast(err.message || 'Gagal menghubungi /api/ptero.', 'error');
+        }
+      }
+
+      // Admin Auth & CRUD
+      async function handleAdminLogin(e) {
+        e.preventDefault();
+        const user = document.getElementById('adminUser').value.trim();
+        const pass = document.getElementById('adminPass').value;
+
+        const expectedUser = readStore(CONFIG.storageAdminUser, CONFIG.adminUsername);
+        if (user !== expectedUser) {
+          showToast('Username admin tidak cocok.', 'error');
+          return;
+        }
+
+        try {
+          const res = await fetch(CONFIG.apiBase + '/dev?action=login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: user, password: pass })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.ok) {
+              adminSession = { loggedIn: true, user: user, token: pass };
+              document.getElementById('welcomeUser').textContent = user;
+              closeModal('adminLoginModal');
+              renderAdminAll();
+              openModal('adminModal');
+              showToast('Login admin berhasil.', 'success');
+              return;
+            }
+            showToast(data.error || 'Password salah.', 'error');
+            return;
+          }
+          if (res.status === 401 || res.status === 403) {
+            showToast('Password admin salah.', 'error');
+            return;
+          }
+        } catch (err) {}
+
+        const storedPass = readStore(CONFIG.storageAdminPass, 'nyxcode123');
+        if (pass === storedPass) {
+          adminSession = { loggedIn: true, user: user, token: pass };
+          document.getElementById('welcomeUser').textContent = user;
+          closeModal('adminLoginModal');
+          renderAdminAll();
+          openModal('adminModal');
+          showToast('Login admin berhasil.', 'success');
+        } else {
+          showToast('Password salah.', 'error');
+        }
+      }
+
+      function saveAdminSettings(e) {
+        e.preventDefault();
+        const newUser = document.getElementById('setAdminUser').value.trim();
+        const currentPass = document.getElementById('setCurrentPass').value;
+        const newPass = document.getElementById('setNewPass').value;
+        const confirmPass = document.getElementById('setConfirmPass').value;
+        const savedPass = readStore(CONFIG.storageAdminPass, 'nyxcode123');
+
+        if (!newUser) {
+          showToast('Username tidak boleh kosong.', 'error');
+          return;
+        }
+        if (currentPass !== savedPass && currentPass !== adminSession.token) {
+          showToast('Password saat ini salah.', 'error');
+          return;
+        }
+        if (newPass) {
+          if (newPass.length < 4) {
+            showToast('Password baru minimal 4 karakter.', 'error');
+            return;
+          }
+          if (newPass !== confirmPass) {
+            showToast('Konfirmasi password baru tidak cocok.', 'error');
+            return;
+          }
+          writeStore(CONFIG.storageAdminPass, newPass);
+          adminSession.token = newPass;
+        }
+
+        writeStore(CONFIG.storageAdminUser, newUser);
+        adminSession.user = newUser;
+        document.getElementById('adminSessionUser').textContent = newUser;
+        document.getElementById('welcomeUser').textContent = newUser;
+        document.getElementById('adminUser').value = newUser;
+        document.getElementById('setCurrentPass').value = '';
+        document.getElementById('setNewPass').value = '';
+        document.getElementById('setConfirmPass').value = '';
+        showToast('Pengaturan akun admin tersimpan!', 'success');
+      }
+
+      function renderAdminAll() {
+        document.getElementById('adminSessionUser').textContent = adminSession.user;
+        const setUserEl = document.getElementById('setAdminUser');
+        if (setUserEl) setUserEl.value = readStore(CONFIG.storageAdminUser, CONFIG.adminUsername);
+        renderAdminSummary();
+        renderAdminProducts();
+        renderAdminOrders();
+        renderPteroServers();
+      }
+
+      function renderAdminSummary() {
+        const now = new Date();
+        const todayStr = now.toISOString().slice(0, 10);
+        const monthStr = now.toISOString().slice(0, 7);
+        let revToday = 0;
+        let revMonth = 0;
+        let countPaid = 0;
+        const soldCount = {};
+        const catMap = {
+          Panel: { products: 0, orders: 0, rev: 0 },
+          SC: { products: 0, orders: 0, rev: 0 },
+          Aplikasi: { products: 0, orders: 0, rev: 0 }
+        };
+
+        products.forEach(function (p) {
+          if (catMap[p.category]) catMap[p.category].products += 1;
+        });
+
+        orders.forEach(function (o) {
+          if (o.status !== 'PAID') return;
+          countPaid += 1;
+          const d = (o.paidAt || o.createdAt || '').slice(0, 10);
+          const m = (o.paidAt || o.createdAt || '').slice(0, 7);
+          const amt = Number(o.amount) || 0;
+          if (d === todayStr) revToday += amt;
+          if (m === monthStr) revMonth += amt;
+          soldCount[o.productName] = (soldCount[o.productName] || 0) + 1;
+          if (catMap[o.category]) {
+            catMap[o.category].orders += 1;
+            catMap[o.category].rev += amt;
+          }
+        });
+
+        let bestName = '-';
+        let bestQty = 0;
+        Object.keys(soldCount).forEach(function (k) {
+          if (soldCount[k] > bestQty) {
+            bestQty = soldCount[k];
+            bestName = k + ' (' + bestQty + ')';
+          }
+        });
+
+        document.getElementById('kpiToday').textContent = formatRupiah(revToday);
+        document.getElementById('kpiMonth').textContent = formatRupiah(revMonth);
+        document.getElementById('kpiOrders').textContent = String(countPaid);
+        document.getElementById('kpiBest').textContent = bestName;
+
+        document.getElementById('catSummaryBody').innerHTML = Object.keys(catMap).map(function (cat) {
+          const row = catMap[cat];
+          return '<tr><td><strong>' + escHtml(cat) + '</strong></td><td class="mono">' + row.products + '</td><td class="mono">' + row.orders + '</td><td class="mono"><strong>' + formatRupiah(row.rev) + '</strong></td></tr>';
+        }).join('');
+      }
+
+      function renderAdminProducts() {
+        const tbody = document.getElementById('adminProductBody');
+        if (!products.length) {
+          tbody.innerHTML = '<tr><td colspan="5" class="muted" style="text-align:center;">Belum ada produk.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = products.map(function (p) {
+          const minPrice = (p.variants || []).reduce(function (min, v) {
+            return Math.min(min, Number(v.price) || 0);
+          }, Infinity);
+          const varList = (p.variants || []).map(function (v) {
+            return escHtml(v.name) + ' (' + Number(v.stock) + ')';
+          }).join(', ');
+          return (
+            '<tr>' +
+              '<td><strong>' + escHtml(p.name) + '</strong></td>' +
+              '<td>' + escHtml(p.category) + '</td>' +
+              '<td class="small">' + varList + '</td>' +
+              '<td class="mono">' + formatRupiah(isFinite(minPrice) ? minPrice : 0) + '</td>' +
+              '<td style="white-space:nowrap;">' +
+                '<button type="button" class="btn btn-sm" data-action="edit-product" data-pid="' + escHtml(p.id) + '">Edit</button> ' +
+                '<button type="button" class="btn btn-sm btn-danger" data-action="delete-product" data-pid="' + escHtml(p.id) + '">Hapus</button>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function renderAdminOrders() {
+        const tbody = document.getElementById('adminOrderBody');
+        if (!orders.length) {
+          tbody.innerHTML = '<tr><td colspan="6" class="muted" style="text-align:center;">Belum ada transaksi tercatat.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = orders.map(function (o) {
+          const stClass = o.status === 'PAID' ? 'paid' : (o.status === 'CANCELLED' ? 'cancel' : 'pending');
+          const stLabel = o.status === 'PAID' ? 'LUNAS' : (o.status === 'CANCELLED' ? 'BATAL' : 'PENDING');
+          return (
+            '<tr>' +
+              '<td class="mono small">' + escHtml(o.idtrx || '-') + '</td>' +
+              '<td>' + escHtml(o.buyerName || '-') + '<div class="muted small mono">' + escHtml(o.buyerWa || '') + '</div></td>' +
+              '<td>' + escHtml(o.productName) + '<div class="muted small">' + escHtml(o.variantName) + '</div></td>' +
+              '<td class="mono">' + formatRupiah(o.amount) + '</td>' +
+              '<td><span class="status-pill ' + stClass + '">' + stLabel + '</span></td>' +
+              '<td class="small muted">' + formatTime(o.paidAt || o.createdAt) + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function addVariantRow(v) {
+        const wrap = document.getElementById('variantRows');
+        const row = document.createElement('div');
+        row.className = 'variant-editor-row';
+        row.innerHTML =
+          '<input type="text" class="win-input var-name" placeholder="Nama varian" value="' + escHtml(v ? v.name : '') + '" required>' +
+          '<input type="number" class="win-input var-price" placeholder="Harga" min="100" value="' + escHtml(v ? v.price : '') + '" required>' +
+          '<input type="number" class="win-input var-stock" placeholder="Stok" min="0" value="' + escHtml(v ? v.stock : 10) + '" required>' +
+          '<button type="button" class="btn btn-sm btn-danger" data-action="remove-var" aria-label="Hapus varian">✕</button>';
+        wrap.appendChild(row);
+      }
+
+      function openProductForm(product) {
+        document.getElementById('pfTitle').textContent = product ? 'Edit Produk' : 'Tambah Produk';
+        document.getElementById('pfId').value = product ? product.id : '';
+        document.getElementById('pfName').value = product ? product.name : '';
+        document.getElementById('pfCategory').value = product ? product.category : 'Panel';
+        document.getElementById('pfDesc').value = product ? product.desc : '';
+        const wrap = document.getElementById('variantRows');
+        wrap.innerHTML = '';
+        if (product && product.variants && product.variants.length) {
+          product.variants.forEach(addVariantRow);
+        } else {
+          addVariantRow({ name: 'Standard', price: 10000, stock: 10 });
+        }
+        openModal('productFormModal');
+      }
+
+      function saveProductForm(e) {
+        e.preventDefault();
+        const id = document.getElementById('pfId').value.trim();
+        const name = document.getElementById('pfName').value.trim();
+        const category = document.getElementById('pfCategory').value;
+        const desc = document.getElementById('pfDesc').value.trim();
+        const rows = Array.from(document.querySelectorAll('#variantRows .variant-editor-row'));
+        if (!rows.length) {
+          showToast('Minimal harus ada 1 varian produk.', 'error');
+          return;
+        }
+        const variants = rows.map(function (r, i) {
+          return {
+            id: 'v_' + Date.now() + '_' + i,
+            name: r.querySelector('.var-name').value.trim(),
+            price: Number(r.querySelector('.var-price').value) || 0,
+            stock: Number(r.querySelector('.var-stock').value) || 0
+          };
+        }).filter(function (v) { return v.name && v.price > 0; });
+
+        if (!variants.length) {
+          showToast('Isi nama dan harga varian dengan benar.', 'error');
+          return;
+        }
+
+        if (id) {
+          const idx = products.findIndex(function (p) { return p.id === id; });
+          if (idx >= 0) products[idx] = { id: id, name: name, category: category, desc: desc, variants: variants };
+          showToast('Produk diperbarui.', 'success');
+        } else {
+          products.unshift({ id: 'prod_' + Date.now(), name: name, category: category, desc: desc, variants: variants });
+          showToast('Produk baru ditambahkan.', 'success');
+        }
+
+        writeStore(CONFIG.storageProducts, products);
+        renderCatalog();
+        renderAdminAll();
+        closeModal('productFormModal');
+      }
+
+      async function fetchMutasi() {
+        const tbody = document.getElementById('mutasiBody');
+        tbody.innerHTML = '<tr><td colspan="4" class="muted" style="text-align:center;">Mengambil mutasi live...</td></tr>';
+        try {
+          const res = await fetch(CONFIG.apiBase + '/dev?action=mutasi&limit=10', {
+            method: 'GET',
+            headers: { 'X-Admin-Password': adminSession.token }
+          });
+          const data = await res.json();
+          const list = Array.isArray(data) ? data : (data.data || data.mutasi || []);
+          if (!Array.isArray(list) || !list.length) {
+            tbody.innerHTML = '<tr><td colspan="4" class="muted" style="text-align:center;">Belum ada mutasi ditemukan.</td></tr>';
+            return;
+          }
+          tbody.innerHTML = list.map(function (m) {
+            return '<tr><td class="mono small">' + escHtml(m.idtrx || m.id || '-') + '</td><td class="mono">' + formatRupiah(m.amount || m.nominal || 0) + '</td><td>' + escHtml(m.status || '-') + '</td><td class="small muted">' + escHtml(m.created_at || m.waktu || m.date || '-') + '</td></tr>';
+          }).join('');
+        } catch (err) {
+          tbody.innerHTML = '<tr><td colspan="4" class="muted" style="text-align:center;">Endpoint /api/dev belum aktif di lingkungan ini.</td></tr>';
+          showToast('Gagal mengambil mutasi Hero Payment.', 'error');
+        }
+      }
+
+      async function updateInvoiceAlias(e) {
+        e.preventDefault();
+        const invoice = document.getElementById('aliasInvoice').value.trim().toUpperCase();
+        if (!invoice) return;
+        try {
+          const res = await fetch(CONFIG.apiBase + '/dev?action=alias&invoice=' + encodeURIComponent(invoice), {
+            method: 'POST',
+            headers: { 'X-Admin-Password': adminSession.token }
+          });
+          const data = await res.json();
+          if (!res.ok || data.error) throw new Error(data.error || 'Gagal memperbarui alias.');
+          showToast('Alias invoice diperbarui ke ' + invoice, 'success');
+        } catch (err) {
+          showToast(err.message || 'Endpoint /api/dev belum aktif.', 'error');
+        }
+      }
+
+      function triggerAdmin() {
+        if (adminSession.loggedIn) {
+          renderAdminAll();
+          openModal('adminModal');
+        } else {
+          document.getElementById('adminUser').value = readStore(CONFIG.storageAdminUser, CONFIG.adminUsername);
+          document.getElementById('adminPass').value = '';
+          openModal('adminLoginModal');
+        }
+      }
+
+      // Events
+      document.addEventListener('click', function (e) {
+        const sm = document.getElementById('startMenu');
+        if (sm && sm.getAttribute('data-open') === 'true' && !e.target.closest('#startMenu') && !e.target.closest('#btnStart')) {
+          closeStartMenu();
+        }
+
+        const closeBtn = e.target.closest('[data-close]');
+        if (closeBtn) {
+          closeModal(closeBtn.getAttribute('data-close'));
+          return;
+        }
+
+        if (e.target.classList.contains('modal-backdrop')) {
+          closeModal(e.target.id);
+          return;
+        }
+
+        const navCat = e.target.closest('#categoryTabs .nav-row[data-cat]');
+        if (navCat) {
+          setActiveCategory(navCat.getAttribute('data-cat'));
+          return;
+        }
+
+        const jumpCat = e.target.closest('[data-cat-jump]');
+        if (jumpCat) {
+          setActiveCategory(jumpCat.getAttribute('data-cat-jump'));
+          document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+
+        const startCat = e.target.closest('[data-start-cat]');
+        if (startCat) {
+          setActiveCategory(startCat.getAttribute('data-start-cat'));
+          closeStartMenu();
+          document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+
+        const viewBtn = e.target.closest('[data-view-btn]');
+        if (viewBtn) {
+          viewMode = viewBtn.getAttribute('data-view-btn');
+          renderCatalog();
+          return;
+        }
+
+        const menuBtn = e.target.closest('[data-menu]');
+        if (menuBtn) {
+          const m = menuBtn.getAttribute('data-menu');
+          if (m === 'home') setActiveCategory('ALL');
+          if (m === 'catalog') document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
+          if (m === 'toggleview') {
+            viewMode = viewMode === 'list' ? 'grid' : 'list';
+            renderCatalog();
+          }
+          if (m === 'readme') openModal('readmeModal');
+          return;
+        }
+
+        const tabBtn = e.target.closest('#adminTabs .admin-tab');
+        if (tabBtn) {
+          document.querySelectorAll('#adminTabs .admin-tab').forEach(function (c) { c.setAttribute('data-state', 'idle'); });
+          tabBtn.setAttribute('data-state', 'active');
+          const tab = tabBtn.getAttribute('data-tab');
+          ['ringkasan', 'produk', 'transaksi', 'servers', 'gateway', 'pengaturan'].forEach(function (t) {
+            const panel = document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1));
+            if (panel) panel.classList.toggle('hide', t !== tab);
+          });
+          return;
+        }
+
+        const act = e.target.closest('[data-action]');
+        if (!act) return;
+        const action = act.getAttribute('data-action');
+        const pid = act.getAttribute('data-pid');
+        const vid = act.getAttribute('data-vid');
+
+        if (action === 'pick-variant') {
+          selectedVariants[pid] = vid;
+          renderCatalog();
+        } else if (action === 'buy-product') {
+          openCheckout(pid);
+        } else if (action === 'edit-product') {
+          const p = products.find(function (x) { return x.id === pid; });
+          if (p) openProductForm(p);
+        } else if (action === 'delete-product') {
+          const p = products.find(function (x) { return x.id === pid; });
+          if (!p) return;
+          document.getElementById('confirmMessage').textContent = 'Yakin ingin menghapus produk "' + p.name + '"?';
+          confirmCallback = function () {
+            products = products.filter(function (x) { return x.id !== pid; });
+            writeStore(CONFIG.storageProducts, products);
+            renderCatalog();
+            renderAdminAll();
+            showToast('Produk dihapus.', 'success');
+          };
+          openModal('confirmModal');
+        } else if (action === 'test-server') {
+          testPteroServer(act.getAttribute('data-sid'));
+        } else if (action === 'primary-server') {
+          const sid = act.getAttribute('data-sid');
+          pteroServers.forEach(function (x) { x.isPrimary = (x.id === sid); });
+          writeStore(CONFIG.storageServers, pteroServers);
+          renderPteroServers();
+          showToast('Server utama diperbarui.', 'success');
+        } else if (action === 'edit-server') {
+          const sid = act.getAttribute('data-sid');
+          const srv = pteroServers.find(function (x) { return x.id === sid; });
+          if (srv) openServerForm(srv);
+        } else if (action === 'delete-server') {
+          const sid = act.getAttribute('data-sid');
+          const srv = pteroServers.find(function (x) { return x.id === sid; });
+          if (!srv) return;
+          document.getElementById('confirmMessage').textContent = 'Yakin ingin menghapus server "' + srv.name + '"?';
+          confirmCallback = function () {
+            pteroServers = pteroServers.filter(function (x) { return x.id !== sid; });
+            if (pteroServers.length && !pteroServers.some(function (x) { return x.isPrimary; })) {
+              pteroServers[0].isPrimary = true;
+            }
+            writeStore(CONFIG.storageServers, pteroServers);
+            renderPteroServers();
+            showToast('Server dihapus.', 'success');
+          };
+          openModal('confirmModal');
+        } else if (action === 'remove-var') {
+          const rows = document.querySelectorAll('#variantRows .variant-editor-row');
+          if (rows.length <= 1) {
+            showToast('Minimal harus ada 1 varian.', 'error');
+            return;
+          }
+          act.closest('.variant-editor-row').remove();
+        }
+      });
+
+      document.getElementById('btnStart').addEventListener('click', function () {
+        const sm = document.getElementById('startMenu');
+        const isOpen = sm.getAttribute('data-open') === 'true';
+        sm.setAttribute('data-open', isOpen ? 'false' : 'true');
+        sm.setAttribute('aria-hidden', isOpen ? 'true' : 'false');
+      });
+
+      document.getElementById('searchInput').addEventListener('input', function (e) {
+        searchQuery = e.target.value;
+        renderCatalog();
+      });
+
+      document.getElementById('btnDoSearch').addEventListener('click', function () {
+        searchQuery = document.getElementById('searchInput').value;
+        renderCatalog();
+      });
+
+      document.getElementById('tbHome').addEventListener('click', function () {
+        setActiveCategory('ALL');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      document.getElementById('tbRefresh').addEventListener('click', function () {
+        renderCatalog();
+        showToast('Katalog dimuat ulang.');
+      });
+      document.getElementById('tbSearch').addEventListener('click', function () {
+        document.getElementById('searchInput').focus();
+      });
+
+      document.getElementById('deskHome').addEventListener('click', function () { setActiveCategory('ALL'); });
+      document.getElementById('deskCatalog').addEventListener('click', function () {
+        document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
+      });
+      document.getElementById('deskReadme').addEventListener('click', function () { openModal('readmeModal'); });
+      // Hidden admin access: tap/click logo NyxCode 5x rapidly
+      let logoTaps = 0;
+      let logoTapTimer = null;
+      const logoTrigger = document.getElementById('brandLogoTrigger');
+      if (logoTrigger) {
+        logoTrigger.addEventListener('click', function () {
+          logoTaps += 1;
+          clearTimeout(logoTapTimer);
+          if (logoTaps >= 5) {
+            logoTaps = 0;
+            triggerAdmin();
+            return;
+          }
+          logoTapTimer = setTimeout(function () { logoTaps = 0; }, 1600);
+        });
+      }
+      document.getElementById('btnQuickOrderWa').addEventListener('click', function () {
+        window.open('https://wa.me/' + CONFIG.whatsapp, '_blank', 'noopener,noreferrer');
+      });
+
+      document.getElementById('btnAdminLogout').addEventListener('click', function () {
+        adminSession.loggedIn = false;
+        adminSession.token = '';
+        document.getElementById('welcomeUser').textContent = 'Guest';
+        closeModal('adminModal');
+        showToast('Keluar dari admin panel.');
+      });
+
+      document.getElementById('checkoutForm').addEventListener('submit', createPaymentSubmit);
+      document.getElementById('btnCheckPayment').addEventListener('click', function () { checkPaymentStatus(false); });
+      document.getElementById('btnCancelPayment').addEventListener('click', cancelActivePayment);
+      document.getElementById('btnCopyIdTrx').addEventListener('click', function () {
+        if (activeOrder && activeOrder.idtrx) copyText(activeOrder.idtrx);
+      });
+      document.getElementById('btnCopyReceipt').addEventListener('click', function () {
+        if (activeOrder) copyText(buildReceiptText(activeOrder));
+      });
+
+      document.getElementById('adminLoginForm').addEventListener('submit', handleAdminLogin);
+      document.getElementById('btnAddProduct').addEventListener('click', function () { openProductForm(null); });
+      document.getElementById('btnAddServer').addEventListener('click', function () { openServerForm(null); });
+      document.getElementById('serverForm').addEventListener('submit', saveServerForm);
+      document.getElementById('btnAddVariantRow').addEventListener('click', function () { addVariantRow(null); });
+      document.getElementById('productForm').addEventListener('submit', saveProductForm);
+      document.getElementById('btnRefreshOrders').addEventListener('click', renderAdminOrders);
+      document.getElementById('btnFetchMutasi').addEventListener('click', fetchMutasi);
+      document.getElementById('aliasForm').addEventListener('submit', updateInvoiceAlias);
+      document.getElementById('adminSettingsForm').addEventListener('submit', saveAdminSettings);
+
+      document.getElementById('btnConfirmYes').addEventListener('click', function () {
+        if (typeof confirmCallback === 'function') confirmCallback();
+        confirmCallback = null;
+        closeModal('confirmModal');
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeStartMenu();
+          const openModals = document.querySelectorAll('.modal-backdrop[data-open="true"]');
+          if (openModals.length) closeModal(openModals[openModals.length - 1].id);
+        }
+      });
+
+      updateClock();
+      setInterval(updateClock, 30000);
+      renderCatalog();
+
+    })();
+  </script>
+</body>
+</html>
